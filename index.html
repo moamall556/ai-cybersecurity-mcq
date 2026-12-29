@@ -688,6 +688,273 @@
     color: var(--muted);
   }
 
+
+  /* Formulas & Equations Hub */
+  .formulas-panel {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 26px 28px;
+    margin-bottom: 24px;
+  }
+  .formulas-panel.show { display: block; animation: fadeIn 0.2s ease; }
+
+  .formulas-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .formulas-top h2 {
+    font-size: 1.3rem;
+    font-weight: 800;
+  }
+
+  .calc-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 18px 20px;
+    margin-bottom: 22px;
+  }
+
+  .calc-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .calc-head h3 {
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--teal);
+  }
+
+  .preset-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .preset-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .preset-btn:hover { border-color: var(--gold); background: var(--gold-soft); }
+
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  @media (max-width: 860px) {
+    .calc-grid { grid-template-columns: 1fr; }
+  }
+
+  .cm-matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .cm-cell {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 12px;
+  }
+  .cm-cell.cm-good { border-color: var(--ok-border); }
+  .cm-cell.cm-bad { border-color: var(--err-border); }
+
+  .cm-cell label {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    margin-bottom: 4px;
+  }
+  .cm-cell.cm-good label { color: var(--ok); }
+  .cm-cell.cm-bad label { color: var(--err); }
+
+  .cm-cell small {
+    display: block;
+    font-size: 0.71rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .cm-input {
+    width: 100%;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 1.05rem;
+    font-weight: 800;
+    outline: none;
+  }
+  .cm-input:focus { border-color: var(--teal); }
+
+  .calc-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+  }
+
+  .calc-metric {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+
+  .calc-metric .m-name {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  .calc-metric .m-val {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--teal);
+    margin-top: 2px;
+  }
+
+  .calc-metric .m-sub {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .formula-cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+
+  .fcat-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 9px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .fcat-btn:hover { border-color: var(--teal); }
+  .fcat-btn.active {
+    background: var(--teal);
+    color: #fff;
+    border-color: var(--teal);
+  }
+  [data-theme="dark"] .fcat-btn.active { color: #091321; }
+
+  .formula-section-title {
+    font-size: 1rem;
+    font-weight: 800;
+    margin: 18px 0 10px;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .formula-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 13px;
+  }
+
+  .formula-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .formula-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .formula-card h4 {
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .eq-block {
+    background: var(--navy);
+    color: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 12px;
+    font-family: "Cascadia Code", "Consolas", "Fira Code", monospace;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    overflow-x: auto;
+    white-space: pre-wrap;
+  }
+
+  .eq-accent { color: #f5b041; font-weight: 700; }
+  .eq-teal { color: #2dd4bf; font-weight: 700; }
+
+  .formula-note {
+    font-size: 0.81rem;
+    color: var(--muted);
+    line-height: 1.48;
+  }
+
+  .formula-note strong { color: var(--text); }
+
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+    margin-top: 2px;
+  }
+  .mini-table th, .mini-table td {
+    border: 1px solid var(--border);
+    padding: 5px 8px;
+    text-align: left;
+  }
+  .mini-table th {
+    background: var(--navy);
+    color: #fff;
+    font-weight: 700;
+  }
+
   @keyframes fadeIn {
     from { opacity: 0; transform: translateY(4px); }
     to { opacity: 1; transform: translateY(0); }
@@ -712,6 +979,7 @@
       </div>
       <button id="btnShuffleQ" class="btn btn-ghost" type="button" title="Shuffle question order">Shuffle Qs</button>
       <button id="btnShuffleOpt" class="btn btn-ghost" type="button" title="Shuffle options A-D">Shuffle A–D</button>
+      <button id="btnFormulas" class="btn btn-primary" type="button" title="All Equations &amp; Interactive Metrics Calculator">Formulas &amp; Equations</button>
       <button id="btnSummary" class="btn btn-gold" type="button">Score Report</button>
       <button id="btnTheme" class="btn btn-ghost" type="button" title="Toggle Dark/Light Theme">Light Mode</button>
     </div>
@@ -764,6 +1032,358 @@
       </div>
     </div>
     <div id="deckBreakdown" class="deck-breakdown"></div>
+  </section>
+
+  <!-- Formulas & Equations Reference Hub -->
+  <section id="formulasPanel" class="formulas-panel">
+    <div class="formulas-top">
+      <div>
+        <h2>All Slide Equations, Confusion Matrix &amp; Formulas Sheet</h2>
+        <p style="color:var(--muted); font-size:0.88rem; margin-top:3px;">
+          Every equation from all 6 lectures — TP/TN/FP/FN, Accuracy, Precision, Recall, Specificity, F1, MCC, Cohen's Kappa, SVM, TF-IDF, Scaling, Regularization &amp; Imputation.
+        </p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="btnCloseFormulas" class="btn btn-gold" type="button">&larr; Back to Quiz</button>
+      </div>
+    </div>
+
+    <!-- Interactive Confusion Matrix Calculator -->
+    <div class="calc-box">
+      <div class="calc-head">
+        <h3>Interactive Confusion Matrix &amp; Metrics Calculator</h3>
+        <div class="preset-group">
+          <button class="preset-btn" type="button" data-cm="80,20,45,855">Slide 5 IDS (80/20/45/855)</button>
+          <button class="preset-btn" type="button" data-cm="0,100,0,900">Slide 7 Lazy IDS (0/100/0/900)</button>
+          <button class="preset-btn" type="button" data-cm="45,5,15,935">Slide 18 Exercise (45/5/15/935)</button>
+        </div>
+      </div>
+      <div class="calc-grid">
+        <div class="cm-matrix">
+          <div class="cm-cell cm-good">
+            <label for="inTP">TP · True Positive</label>
+            <input id="inTP" class="cm-input" type="number" min="0" value="80" />
+            <small>Attack &amp; alarm (caught)</small>
+          </div>
+          <div class="cm-cell cm-bad">
+            <label for="inFN">FN · False Negative</label>
+            <input id="inFN" class="cm-input" type="number" min="0" value="20" />
+            <small>Attack &amp; no alarm (missed!)</small>
+          </div>
+          <div class="cm-cell cm-bad">
+            <label for="inFP">FP · False Positive</label>
+            <input id="inFP" class="cm-input" type="number" min="0" value="45" />
+            <small>Normal &amp; alarm (false alarm)</small>
+          </div>
+          <div class="cm-cell cm-good">
+            <label for="inTN">TN · True Negative</label>
+            <input id="inTN" class="cm-input" type="number" min="0" value="855" />
+            <small>Normal &amp; no alarm (left alone)</small>
+          </div>
+        </div>
+        <div class="calc-results" id="calcResults"></div>
+      </div>
+    </div>
+
+    <!-- Formula Category Filter -->
+    <div class="formula-cats" id="formulaCats">
+      <button class="fcat-btn active" data-fcat="all" type="button">All Equations</button>
+      <button class="fcat-btn" data-fcat="metrics" type="button">Confusion Matrix &amp; Metrics (Deck 3)</button>
+      <button class="fcat-btn" data-fcat="svm" type="button">SVM Equations (Deck 4)</button>
+      <button class="fcat-btn" data-fcat="tfidf" type="button">BoW &amp; TF-IDF (Deck 5)</button>
+      <button class="fcat-btn" data-fcat="prep" type="button">Scaling &amp; Features (Deck 1)</button>
+      <button class="fcat-btn" data-fcat="reg" type="button">Regularization &amp; Imputation (Decks 2 &amp; 6)</button>
+    </div>
+
+    <!-- Formula Cards Container -->
+    <div id="formulaContent">
+      <!-- SECTION 1: Performance Metrics -->
+      <div class="formula-group" data-group="metrics">
+        <div class="formula-section-title">Deck 3 · Confusion Matrix &amp; Classifier Performance Metrics</div>
+        <div class="formula-grid">
+          <div class="formula-card">
+            <div class="formula-card-head">
+              <h4>Confusion Matrix Building Blocks</h4>
+              <span class="tag tag-slide">Slides 4–5, 17</span>
+            </div>
+            <div class="eq-block"><span class="eq-teal">TP</span> = Actual Attack, Predicted Attack  (caught)
+<span class="eq-accent">FN</span> = Actual Attack, Predicted Normal  (missed — worst!)
+<span class="eq-accent">FP</span> = Actual Normal, Predicted Attack  (false alarm)
+<span class="eq-teal">TN</span> = Actual Normal, Predicted Normal  (left alone)
+Total N = TP + TN + FP + FN</div>
+            <div class="formula-note"><strong>Positive</strong> = class we look for (attack). <strong>True/False</strong> = was IDS right or wrong? In scikit-learn (0=normal, 1=attack): <code>tn, fp, fn, tp = confusion_matrix(y_test, y_pred).ravel()</code>.</div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-card-head">
+              <h4>Accuracy (&amp; The Accuracy Trap)</h4>
+              <span class="tag tag-slide">Slides 6–7</span>
+            </div>
+            <div class="eq-block"><span class="eq-teal">Accuracy</span> = (TP + TN) / (TP + TN + FP + FN)
+         = (80 + 855) / 1000 = <span class="eq-accent">0.935 (93.5%)</span></div>
+            <div class="formula-note">Answers: <em>"Of all predictions, how many were right?"</em> Use only when classes are balanced. <strong>Trap:</strong> A lazy IDS always predicting Normal scores 900/1000 = <strong>90%</strong> while catching 0 attacks.</div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-card-head">
+              <h4>Precision</h4>
+              <span class="tag tag-slide">Slide 8</span>
+            </div>
+            <div class="eq-block"><span class="eq-teal">Precision</span> = TP / (TP + FP)
+          = 80 / (80 + 45) = 80 / 125 = <span class="eq-accent">0.64 (64%)</span></div>
+            <div class="formula-note">Answers: <em>"When the IDS raises an alarm, how often is it really an attack?"</em> Use when <strong>false alarms are costly</strong>. (36% of alarms are false alarms; Lazy IDS = 0/0 undefined.)</div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-card-head">
+              <h4>Recall = Sensitivity = TPR = Detection Rate</h4>
+              <span class="tag tag-slide">Slide 9</span>
+            </div>
+            <div class="eq-block"><span class="eq-teal">Recall</span> = TP / (TP + FN)
+       = 80 / (80 + 20) = 80 / 100 = <span class="eq-accent">0.80 (80%)</span></div>
+            <div class="formula-note">Answers: <em>"Of all real attacks, how many did we catch?"</em> Four names for the same formula. Use when <strong>missing an attack is costly</strong> (e.g., hospital or bank network).</div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-card-head">
+              <h4>Specificity &amp; False Positive Rate (FPR)</h4>
+              <span class="tag tag-slide">Slides 10, 17</span>
+            </div>
+            <div class="eq-block"><span class="eq-teal">Specificity</span> = TN / (TN + FP)
+            = 855 / (855 + 45) = 855 / 900 = <span class="eq-accent">0.95 (95%)</span>
+<span class="eq-teal">FPR</span>         = 1 − Specificity = FP / (TN + FP) = <span class="eq-accent">5%</span></div>
+            <div class="formula-note">Specificity is about <strong>normal traffic</strong> left alone; FPR is the false alarm rate. Scikit-learn has <strong>no built-in specificity function</strong> — compute <code>tn / (tn + fp)</code> manually.</div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-card-head">
+              <h4>F1 Score (Harmonic Mean)</h4>
+              <span class="tag tag-slide">Slide 12</span>
+            </div>
+            <div class="eq-block"><span class="eq-teal">F1</span> = (2 × Precision × Recall) / (Precision + Recall)
+   = (2 × 0.64 × 0.80) / (0.64 + 0.80)
+   = 1.024 / 1.44 ≈ <span class="eq-accent">0.71</span></div>
+            <div class="formula-note">High <strong>only</strong> when both P and R are high. Why not arithmetic mean? For P=1.00, R=0.01: average = 0.505 (misleading), while F1 = 2×1×0.01/1.01 ≈ <strong>0.02</strong>.</div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-card-head">
+              <h4>Matthews Correlation Coefficient (MCC)</h4>
+              <span class="tag tag-slide">Slide 13</span>
+            </div>
+            <div class="eq-block"><span class="eq-teal">MCC</span> = (TP·TN − FP·FN) / √((TP+FP)(TP+FN)(TN+FP)(TN+FN))
+Top    = 80·855 − 45·20 = 67,500
+Bottom = √(125 · 100 · 900 · 875) ≈ 99,216
+MCC    = 67,500 / 99,216 ≈ <span class="eq-accent">0.68</span></div>
+            <div class="formula-note">Uses <strong>all four cells</strong> of the confusion matrix; very reliable single number for imbalanced data. Range: <strong>−1</strong> (always wrong) · <strong>0</strong> (random) · <strong>+1</strong> (perfect).</div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-card-head">
+              <h4>Cohen's Kappa (κ) &amp; Landis–Koch Scale</h4>
+              <span class="tag tag-slide">Slide 14</span>
+            </div>
+            <div class="eq-block"><span class="eq-teal">po</span> = (TP + TN) / N = 935 / 1000 = 0.935
+<span class="eq-teal">pe</span> = ((TP+FP)/N × (TP+FN)/N) + ((TN+FN)/N × (TN+FP)/N)
+   = (0.125 × 0.10) + (0.875 × 0.90) = 0.80
+<span class="eq-teal">κ</span>  = (po − pe) / (1 − pe) = 0.135 / 0.20 = <span class="eq-accent">0.675</span></div>
+            <table class="mini-table">
+              <tr><th>κ Range</th><th>Agreement</th><th>κ Range</th><th>Agreement</th></tr>
+              <tr><td>&lt; 0</td><td>Poor</td><td>0.41–0.60</td><td>Moderate</td></tr>
+              <tr><td>0.00–0.20</td><td>Slight</td><td>0.61–0.80</td><td><strong>Substantial</strong></td></tr>
+              <tr><td>0.21–0.40</td><td>Fair</td><td>0.81–1.00</td><td>Almost perfect</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: SVM -->
+      <div class="formula-group" data-group="svm">
+        <div class="formula-section-title">Deck 4 · Support Vector Machines (SVM) Equations</div>
+        <div class="formula-grid">
+          <div class="formula-card">
+            <div class="formula-card-head">
+              <h4>Linear SVM Decision Function</h4>
+              <span class="tag tag-slide">Slide 10</span>
+            </div>
+            <div class="eq-block"><span class="eq-teal">score</span> = w₁·x₁ + w₂·x₂ + b  =  w·x + b
+score &gt; 0  →  <span class="eq-accent">Attack</span>
+score &lt; 0  →  <span class="eq-teal">Normal</span></div>
+            <div class="formula-note"><code>x₁, x₂</code> are measured features; <code>w</code> (weights) and <code>b</code> (bias) are learned during training to produce the widest empty street.</div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-card-head">
+              <h4>Margin (Street Width) &amp; Edge Constraints</h4>
+              <span class="tag tag-slide">Slides 10, 12–13</span>
+            </div>
+            <div class="eq-block"><span class="eq-teal">Street width (Margin)</span> = 2 / ||w||
+Support vector edges:
+  score(Normal SV) = w·x_N + b = <span class="eq-accent">−1</span>
+  score(Attack SV) = w·x_A + b = <span class="eq-accent">+1</span></div>
+            <div class="formula-note"><strong>Only support vectors</strong> sit on the street edges (±1) and determine the boundary. Moving or deleting any non-SV point changes nothing.</div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-card-head">
+              <h4>Worked Derivation &amp; Squared Distance</h4>
+              <span class="tag tag-slide">Slides 11–15</span>
+            </div>
+            <div class="eq-block">d²(N3, A6) = (35 − 4)² + (120 − 3)² = 31² + 117² = <span class="eq-accent">14,650</span>
+w = k · (31, 117)  [perpendicular to street]
+k = 1/7325,  b = −7800/7325 ≈ −1.065
+<span class="eq-teal">score</span> = 0.0042·x₁ + 0.0160·x₂ − 1.065
+Hand form (×7325): <span class="eq-accent">31·x₁ + 117·x₂ − 7800</span>
+Street width = √14,650 ≈ <span class="eq-accent">121</span></div>
+            <div class="formula-note">Checking new points: C1(20,3)=−6829 (Normal), C2(30,80)=+2490 (Attack), C3(10,40)=−2810 (Normal).</div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-card-head">
+              <h4>Soft Margin (C) &amp; Kernel Trick</h4>
+              <span class="tag tag-slide">Slides 16–18</span>
+            </div>
+            <div class="eq-block">1D → 2D lift example:  <span class="eq-teal">z = size²</span>
+<span class="eq-accent">Small C</span> → more mistakes, wider street, underfitting risk
+<span class="eq-accent">Large C</span> → fewer mistakes, narrower street, overfitting risk</div>
+            <div class="formula-note"><strong>Linear</strong> (many features, e.g., email words), <strong>Polynomial</strong> (feature interactions), <strong>RBF / Gaussian</strong> (flexible "islands", default). Always scale features first!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: BoW & TF-IDF -->
+      <div class="formula-group" data-group="tfidf">
+        <div class="formula-section-title">Deck 5 · Bag of Words &amp; TF-IDF Equations</div>
+        <div class="formula-grid">
+          <div class="formula-card">
+            <div class="formula-card-head">
+              <h4>Term Frequency (TF)</h4>
+              <span class="tag tag-slide">Slide 19</span>
+            </div>
+            <div class="eq-block"><span class="eq-teal">TF(t, d)</span> = (times t appears in d) ÷ (total words in d)
+Example D3 ("login failed login failed again", 5 words):
+TF("login", D3) = 2 ÷ 5 = <span class="eq-accent">0.4</span></div>
+            <div class="formula-note">Dividing by total document length makes short and long documents comparable (some libraries use raw counts).</div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-card-head">
+              <h4>Inverse Document Frequency (Basic IDF)</h4>
+              <span class="tag tag-slide">Slide 20</span>
+            </div>
+            <div class="eq-block"><span class="eq-teal">IDF(t)</span> = log₁₀( N ÷ df(t) )
+"login"     (3 of 3): log₁₀(3/3) = <span class="eq-accent">0</span>
+"failed"    (2 of 3): log₁₀(3/2) = <span class="eq-accent">0.176</span>
+"succeeded" (1 of 3): log₁₀(3/1) = <span class="eq-accent">0.477</span></div>
+            <div class="formula-note"><code>N</code> = total documents, <code>df(t)</code> = documents containing <code>t</code>. Logarithm softens extreme weights on rare words; words in every doc get <strong>IDF = 0</strong>.</div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-card-head">
+              <h4>TF-IDF Weight</h4>
+              <span class="tag tag-slide">Slides 21–22</span>
+            </div>
+            <div class="eq-block"><span class="eq-teal">TF-IDF(t, d)</span> = TF(t, d) × IDF(t)
+D3 worked values:
+  again  = (1/5) × 0.477 = <span class="eq-accent">0.095</span>
+  failed = (2/5) × 0.176 = <span class="eq-accent">0.070</span>
+  login  = (2/5) × 0     = <span class="eq-accent">0</span></div>
+            <div class="formula-note"><strong>High weight</strong> = frequent here, rare elsewhere (good keyword). <strong>Near 0</strong> = appears almost everywhere. <strong>0</strong> = absent (or in every doc under basic IDF).</div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-card-head">
+              <h4>Scikit-learn Smoothed TF-IDF &amp; L2 Norm</h4>
+              <span class="tag tag-slide">Slide 23</span>
+            </div>
+            <div class="eq-block"><span class="eq-teal">IDF_smooth(t)</span> = ln( (1 + N) ÷ (1 + df(t)) ) + 1
+<span class="eq-teal">Row L2 norm</span>   = v / √(Σ vᵢ²)   [row length = 1]</div>
+            <div class="formula-note">Because of <code>+ 1</code> smoothing, <strong>no word gets exact 0</strong> in <code>TfidfVectorizer</code>, and each document vector is scaled to unit L2 length.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 4: Scaling & Cybersecurity Features -->
+      <div class="formula-group" data-group="prep">
+        <div class="formula-section-title">Deck 1 · Numerical Scaling &amp; Cybersecurity Feature Formulas</div>
+        <div class="formula-grid">
+          <div class="formula-card">
+            <div class="formula-card-head">
+              <h4>Standardization (Z-Score) &amp; Min-Max</h4>
+              <span class="tag tag-slide">Slides 15–16</span>
+            </div>
+            <div class="eq-block"><span class="eq-teal">Standardization</span>: z = (x − μ_train) / σ_train
+<span class="eq-teal">Min-Max</span>:         x' = (x − min_train) / (max_train − min_train)</div>
+            <div class="formula-note">Fit on <strong>training data only</strong>. Both squeeze ordinary values together if one extreme outlier exists. New test values in Min-Max can exceed <code>0…1</code> — keep them!</div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-card-head">
+              <h4>Robust Scaling &amp; Log Transform</h4>
+              <span class="tag tag-slide">Slides 15–16, 28</span>
+            </div>
+            <div class="eq-block"><span class="eq-teal">Robust</span>: x' = (x − median_train) / IQR_train   [IQR = Q3 − Q1]
+<span class="eq-teal">Log</span>:    x' = log₁₀(1 + x)   [fixed rule — no fitting!]</div>
+            <div class="formula-note">Robust keeps ordinary flows apart despite outliers. <code>log₁₀(1 + x)</code> handles zeros safely and shrinks skew without deleting extreme attacks (fix negative values first).</div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-card-head">
+              <h4>Behavioral Security Feature Ratios</h4>
+              <span class="tag tag-slide">Slides 12, 21</span>
+            </div>
+            <div class="eq-block"><span class="eq-teal">bytes_per_packet</span> = bytes ÷ packets   [packets=0 → missing+flag]
+<span class="eq-teal">conn_rate_1m</span>     = connections_1m ÷ 60  (conn/sec; never 0)
+<span class="eq-teal">in_out_ratio</span>     = inbound ÷ outbound [outbound=0 → missing+flag]
+Validity checks: 0 ≤ dst_port ≤ 65535,  duration_ms ≥ 0</div>
+            <div class="formula-note">All window features (<code>failed_logins_5m</code>, <code>distinct_ports_1m</code>) must look <strong>backward only</strong> — never include future events after prediction time.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 5: Regularization & Imputation -->
+      <div class="formula-group" data-group="reg">
+        <div class="formula-section-title">Decks 2 &amp; 6 · Regularization Penalties, Splits &amp; Imputation Math</div>
+        <div class="formula-grid">
+          <div class="formula-card">
+            <div class="formula-card-head">
+              <h4>L1 (Lasso), L2 (Ridge) &amp; Elastic Net</h4>
+              <span class="tag tag-slide">Deck 2 · Slides 41–43</span>
+            </div>
+            <div class="eq-block"><span class="eq-teal">L1 (Lasso)</span>:   Penalty = λ · Σ |wᵢ|   (drives some wᵢ = 0)
+<span class="eq-teal">L2 (Ridge)</span>:   Penalty = λ · Σ wᵢ²    (shrinks all weights)
+<span class="eq-teal">Elastic Net</span>:  Penalty = λ₁·Σ|wᵢ| + λ₂·Σwᵢ²</div>
+            <div class="formula-note">L1 effectively performs <strong>feature selection</strong>; Elastic Net combines both when multiple features are correlated with the target.</div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-card-head">
+              <h4>Mean vs. Median Imputation Worked Example</h4>
+              <span class="tag tag-slide">Deck 6 · Slide 23</span>
+            </div>
+            <div class="eq-block">src_bytes = [12, 15, NaN, 90, 13]
+<span class="eq-accent">Mean</span>   = (12 + 15 + 90 + 13) / 4 = 130 / 4 = <span class="eq-accent">32.5</span>  (skewed!)
+<span class="eq-teal">Median</span> = sorted [12, 13, 15, 90] → (13 + 15)/2 = <span class="eq-teal">14</span>  (robust)</div>
+            <div class="formula-note">Use <strong>Mode</strong> for nominal/binary, <strong>Median/Mode</strong> for ordinal, <strong>Mean</strong> for symmetric numeric, <strong>Median</strong> for skewed/outlier numeric. Always fit imputers on training data only.</div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-card-head">
+              <h4>The Zero Test &amp; 4 Measurement Scales</h4>
+              <span class="tag tag-slide">Deck 6 · Slides 10–14</span>
+            </div>
+            <table class="mini-table">
+              <tr><th>Scale</th><th>Valid Ops</th><th>Centrality</th><th>Distance</th></tr>
+              <tr><td>Nominal</td><td>=, ≠</td><td>Mode</td><td>Hamming</td></tr>
+              <tr><td>Ordinal</td><td>&lt;, &gt;</td><td>Mode, Median</td><td>Spearman</td></tr>
+              <tr><td>Interval</td><td>+, − (no ratios)</td><td>+ Mean, SD</td><td>Euclidean, Manh.</td></tr>
+              <tr><td>Ratio</td><td>×, ÷ (true 0)</td><td>All (+ Geom.)</td><td>+ Cosine</td></tr>
+            </table>
+            <div class="formula-note"><strong>Zero Test:</strong> Does 0 mean "none"? Yes → <strong>Ratio</strong> (0 K, 0 bytes). No, reference point → <strong>Interval</strong> (0 °C, Year 0, dBm, z-score).</div>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- Main Layout -->
@@ -1429,9 +2049,142 @@ setInterval(() => {
   }
 }, 1000);
 
+
+// =========================================================================
+// Formulas & Equations Hub + Interactive Confusion Matrix Calculator
+// =========================================================================
+function kappaLabel(k) {
+  if (isNaN(k)) return "Undefined";
+  if (k < 0) return "Poor (< 0)";
+  if (k <= 0.20) return "Slight (0.00–0.20)";
+  if (k <= 0.40) return "Fair (0.21–0.40)";
+  if (k <= 0.60) return "Moderate (0.41–0.60)";
+  if (k <= 0.80) return "Substantial (0.61–0.80)";
+  return "Almost perfect (0.81–1.00)";
+}
+
+function fmtPct(v) {
+  if (!isFinite(v) || isNaN(v)) return "Undefined";
+  return `${(v * 100).toFixed(1)}%`;
+}
+
+function fmtDec(v) {
+  if (!isFinite(v) || isNaN(v)) return "Undefined";
+  return v.toFixed(3);
+}
+
+function updateCMCalculator() {
+  const tp = Math.max(0, Number(document.getElementById("inTP").value) || 0);
+  const fn = Math.max(0, Number(document.getElementById("inFN").value) || 0);
+  const fp = Math.max(0, Number(document.getElementById("inFP").value) || 0);
+  const tn = Math.max(0, Number(document.getElementById("inTN").value) || 0);
+  const total = tp + fn + fp + tn;
+
+  const acc = total > 0 ? (tp + tn) / total : NaN;
+  const prec = (tp + fp) > 0 ? tp / (tp + fp) : NaN;
+  const rec = (tp + fn) > 0 ? tp / (tp + fn) : NaN;
+  const spec = (tn + fp) > 0 ? tn / (tn + fp) : NaN;
+  const fpr = isFinite(spec) ? 1 - spec : NaN;
+  const f1 = (isFinite(prec) && isFinite(rec) && (prec + rec) > 0)
+    ? (2 * prec * rec) / (prec + rec)
+    : (tp === 0 && (fp > 0 || fn > 0) ? 0 : NaN);
+
+  const mccDenom = Math.sqrt((tp + fp) * (tp + fn) * (tn + fp) * (tn + fn));
+  const mcc = mccDenom > 0 ? ((tp * tn) - (fp * fn)) / mccDenom : 0;
+
+  const po = total > 0 ? (tp + tn) / total : NaN;
+  const pe = total > 0
+    ? (((tp + fp) / total) * ((tp + fn) / total)) + (((tn + fn) / total) * ((tn + fp) / total))
+    : NaN;
+  const kappa = (isFinite(po) && isFinite(pe) && (1 - pe) !== 0) ? (po - pe) / (1 - pe) : 0;
+
+  const items = [
+    { name: "Accuracy", val: fmtPct(acc), sub: `(${tp}+${tn}) / ${total}` },
+    { name: "Precision", val: fmtPct(prec), sub: `${tp} / (${tp}+${fp})` },
+    { name: "Recall / Sensitivity", val: fmtPct(rec), sub: `${tp} / (${tp}+${fn})` },
+    { name: "Specificity", val: fmtPct(spec), sub: `${tn} / (${tn}+${fp})` },
+    { name: "False Alarm (FPR)", val: fmtPct(fpr), sub: `1 − Specificity` },
+    { name: "F1 Score", val: fmtDec(f1), sub: `Harmonic mean of P & R` },
+    { name: "MCC (−1 to +1)", val: fmtDec(mcc), sub: `Uses all 4 cells` },
+    { name: "Cohen's Kappa (κ)", val: fmtDec(kappa), sub: kappaLabel(kappa) }
+  ];
+
+  const wrap = document.getElementById("calcResults");
+  wrap.innerHTML = "";
+  items.forEach(it => {
+    const card = document.createElement("div");
+    card.className = "calc-metric";
+    const n = document.createElement("div");
+    n.className = "m-name";
+    n.textContent = it.name;
+    const v = document.createElement("div");
+    v.className = "m-val";
+    v.textContent = it.val;
+    const s = document.createElement("div");
+    s.className = "m-sub";
+    s.textContent = it.sub;
+    card.appendChild(n);
+    card.appendChild(v);
+    card.appendChild(s);
+    wrap.appendChild(card);
+  });
+}
+
+["inTP", "inFN", "inFP", "inTN"].forEach(id => {
+  document.getElementById(id).addEventListener("input", updateCMCalculator);
+});
+
+document.querySelectorAll(".preset-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const [tp, fn, fp, tn] = btn.dataset.cm.split(",");
+    document.getElementById("inTP").value = tp;
+    document.getElementById("inFN").value = fn;
+    document.getElementById("inFP").value = fp;
+    document.getElementById("inTN").value = tn;
+    updateCMCalculator();
+  });
+});
+
+document.querySelectorAll(".fcat-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const cat = btn.dataset.fcat;
+    document.querySelectorAll(".fcat-btn").forEach(b => b.classList.toggle("active", b === btn));
+    document.querySelectorAll(".formula-group").forEach(g => {
+      g.style.display = (cat === "all" || g.dataset.group === cat) ? "block" : "none";
+    });
+  });
+});
+
+function toggleFormulas(forceState) {
+  const panel = document.getElementById("formulasPanel");
+  const layout = document.querySelector(".layout");
+  const summary = document.getElementById("summaryPanel");
+  const show = typeof forceState === "boolean" ? forceState : !panel.classList.contains("show");
+  panel.classList.toggle("show", show);
+  layout.style.display = show ? "none" : "";
+  if (show) {
+    summary.classList.remove("show");
+    updateCMCalculator();
+    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+document.getElementById("btnFormulas").addEventListener("click", () => toggleFormulas());
+document.getElementById("btnCloseFormulas").addEventListener("click", () => toggleFormulas(false));
+
+// Also close formulas view when clicking a deck tab or Score Report
+document.getElementById("deckTabs").addEventListener("click", (e) => {
+  if (e.target.closest(".deck-tab")) toggleFormulas(false);
+});
+document.getElementById("btnSummary").addEventListener("click", () => {
+  const panel = document.getElementById("formulasPanel");
+  if (panel.classList.contains("show")) toggleFormulas(false);
+});
+
 loadState();
 applyTheme();
 renderAll();
+updateCMCalculator();
 </script>
 </body>
 </html>
