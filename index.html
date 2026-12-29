@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI &amp; Cybersecurity — Comprehensive Interactive MCQ Quiz (107 Questions)</title>
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --surface-2: #edf2f7;
+    --navy: #142440;
+    --navy-light: #1e355d;
+    --teal: #0d7c86;
+    --teal-soft: #e6f5f6;
+    --gold: #d99116;
+    --gold-soft: #fef6e6;
+    --text: #162235;
+    --muted: #5a677d;
+    --border: #d9e2ec;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --ok-border: #86efac;
+    --err: #b91c1c;
+    --err-bg: #fee2e2;
+    --err-border: #fca5a5;
+    --shadow: 0 8px 28px rgba(20, 36, 64, 0.08);
+    --radius: 14px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111c33;
+    --surface-2: #192847;
+    --navy: #091020;
+    --navy-light: #1e335c;
+    --teal: #2dd4bf;
+    --teal-soft: rgba(45, 212, 191, 0.14);
+    --gold: #f5b041;
+    --gold-soft: rgba(245, 176, 65, 0.16);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #253659;
+    --ok: #4ade80;
+    --ok-bg: rgba(34, 197, 94, 0.16);
+    --ok-border: #22c55e;
+    --err: #f87171;
+    --err-bg: rgba(239, 68, 68, 0.18);
+    --err-border: #ef4444;
+    --shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #101e38 0%, #193158 60%, #0d5c66 100%);
+    color: #fff;
+    padding: 20px 24px 18px;
+    border-bottom: 3px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+  }
+
+  .header-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .brand h1 {
+    font-size: 1.32rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-badge {
+    background: var(--gold);
+    color: #101e38;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .brand p {
+    font-size: 0.84rem;
+    color: #c5d6ee;
+    margin-top: 2px;
+  }
+
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.12s, background 0.15s, border-color 0.15s;
+    user-select: none;
+  }
+
+  .btn:hover { transform: translateY(-1px); border-color: var(--teal); }
+  .btn:active { transform: translateY(0); }
+
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.11);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.22);
+  }
+  .btn-ghost:hover { background: rgba(255, 255, 255, 0.2); border-color: var(--gold); }
+
+  .btn-primary {
+    background: var(--teal);
+    color: #fff;
+    border-color: var(--teal);
+  }
+  [data-theme="dark"] .btn-primary,
+  [data-theme="dark"] .filter-pill.active,
+  [data-theme="dark"] .option-btn.selected .opt-letter {
+    color: #091321;
+  }
+  .btn-primary:hover { filter: brightness(1.08); border-color: var(--teal); }
+
+  .btn-gold {
+    background: var(--gold);
+    color: #101e38;
+    border-color: var(--gold);
+  }
+  .btn-gold:hover { filter: brightness(1.06); }
+
+  .btn-danger {
+    background: var(--err-bg);
+    color: var(--err);
+    border-color: var(--err-border);
+  }
+
+  .mode-switch {
+    display: inline-flex;
+    background: rgba(0, 0, 0, 0.28);
+    padding: 3px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .mode-switch button {
+    border: none;
+    background: transparent;
+    color: #d6e2f5;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .mode-switch button.active {
+    background: var(--gold);
+    color: #101e38;
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1240px;
+    margin: 22px auto 48px;
+    padding: 0 20px;
+  }
+
+  /* Deck Filter Bar */
+  .deck-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .deck-tab {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 8px 13px;
+    border-radius: 11px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.15s;
+  }
+
+  .deck-tab:hover { border-color: var(--teal); }
+  .deck-tab.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+    box-shadow: 0 4px 12px rgba(20, 36, 64, 0.18);
+  }
+  [data-theme="dark"] .deck-tab.active {
+    background: var(--teal);
+    color: #091321;
+    border-color: var(--teal);
+  }
+
+  .pill {
+    font-size: 0.72rem;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .deck-tab.active .pill {
+    background: rgba(255, 255, 255, 0.22);
+    color: inherit;
+  }
+
+  /* Stats Bar */
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 15px;
+    box-shadow: 0 2px 10px rgba(20, 36, 64, 0.04);
+  }
+
+  .stat-label {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .stat-value {
+    font-size: 1.32rem;
+    font-weight: 800;
+    margin-top: 2px;
+    color: var(--text);
+  }
+
+  .stat-value.ok { color: var(--ok); }
+  .stat-value.err { color: var(--err); }
+  .stat-value.gold { color: var(--gold); }
+
+  /* Progress Bar */
+  .progress-wrap {
+    background: var(--surface-2);
+    height: 9px;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--gold));
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  /* Layout Grid */
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 20px;
+    align-items: start;
+  }
+
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+
+  /* Quiz Card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 26px 28px;
+  }
+
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .q-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .tag-deck { background: var(--teal-soft); color: var(--teal); }
+  .tag-slide { background: var(--gold-soft); color: #9c6205; }
+  [data-theme="dark"] .tag-slide { color: var(--gold); }
+  .tag-topic { background: var(--surface-2); color: var(--muted); }
+
+  .q-counter {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .q-text {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 20px;
+    line-height: 1.48;
+  }
+
+  /* Options */
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .option-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--surface);
+    color: var(--text);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-size: 0.96rem;
+    line-height: 1.45;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    transition: border-color 0.14s, background 0.14s, transform 0.1s;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+    transform: translateX(2px);
+  }
+
+  .option-btn:disabled { cursor: default; }
+
+  .opt-letter {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-weight: 800;
+    font-size: 0.84rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+  }
+
+  .option-btn.selected {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+  }
+  .option-btn.selected .opt-letter {
+    background: var(--teal);
+    color: #fff;
+    border-color: var(--teal);
+  }
+
+  .option-btn.correct {
+    border-color: var(--ok-border);
+    background: var(--ok-bg);
+  }
+  .option-btn.correct .opt-letter {
+    background: var(--ok);
+    color: #fff;
+    border-color: var(--ok);
+  }
+
+  .option-btn.wrong {
+    border-color: var(--err-border);
+    background: var(--err-bg);
+  }
+  .option-btn.wrong .opt-letter {
+    background: var(--err);
+    color: #fff;
+    border-color: var(--err);
+  }
+
+  .opt-text {
+    flex: 1;
+    padding-top: 2px;
+  }
+
+  .opt-status {
+    font-size: 0.8rem;
+    font-weight: 800;
+    margin-left: 8px;
+    white-space: nowrap;
+    padding-top: 3px;
+  }
+
+  /* Explanation Box */
+  .explanation {
+    margin-top: 18px;
+    padding: 15px 18px;
+    border-radius: 12px;
+    border-left: 4px solid var(--teal);
+    background: var(--surface-2);
+    font-size: 0.92rem;
+    display: none;
+  }
+
+  .explanation.show { display: block; animation: fadeIn 0.2s ease; }
+  .explanation.ok-box { border-left-color: var(--ok); }
+  .explanation.err-box { border-left-color: var(--err); }
+
+  .exp-title {
+    font-weight: 800;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .exp-title.ok { color: var(--ok); }
+  .exp-title.err { color: var(--err); }
+
+  /* Card Footer */
+  .card-footer {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .nav-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .btn-flag.flagged {
+    background: var(--gold-soft);
+    border-color: var(--gold);
+    color: #9c6205;
+  }
+  [data-theme="dark"] .btn-flag.flagged { color: var(--gold); }
+
+  /* Sidebar Navigator */
+  .sidebar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px;
+    position: sticky;
+    top: 96px;
+  }
+
+  .sidebar h3 {
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 8px 11px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--teal); }
+
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+
+  .filter-pill {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .filter-pill.active {
+    background: var(--teal);
+    color: #fff;
+    border-color: var(--teal);
+  }
+
+  .q-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 3px;
+  }
+
+  .q-dot {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 8px;
+    height: 34px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.1s, border-color 0.12s;
+  }
+
+  .q-dot:hover { transform: scale(1.06); border-color: var(--teal); }
+  .q-dot.current { outline: 2.5px solid var(--teal); outline-offset: 1px; }
+  .q-dot.answered { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); }
+  .q-dot.is-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+  .q-dot.is-err { background: var(--err-bg); border-color: var(--err-border); color: var(--err); }
+  .q-dot.is-flagged::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .legend {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .dot-sample { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  .shortcuts {
+    margin-top: 10px;
+    font-size: 0.74rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  kbd {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  /* Summary Modal / View */
+  .summary-panel {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 28px;
+    margin-bottom: 22px;
+  }
+  .summary-panel.show { display: block; animation: fadeIn 0.2s ease; }
+
+  .summary-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .deck-breakdown {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .deck-row {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 12px 14px;
+  }
+
+  .deck-row-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.86rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .mini-bar {
+    height: 7px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .mini-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--ok));
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>
+        AI &amp; Cybersecurity Master Quiz
+        <span class="brand-badge">107 MCQs · All 6 Decks</span>
+      </h1>
+      <p>Northern Technical University · Equal-length answer choices · Slide-referenced explanations</p>
+    </div>
+    <div class="header-actions">
+      <div class="mode-switch" role="group" aria-label="Quiz Mode">
+        <button id="btnModeStudy" class="active" type="button">Study Mode</button>
+        <button id="btnModeExam" type="button">Exam Mode</button>
+      </div>
+      <button id="btnShuffleQ" class="btn btn-ghost" type="button" title="Shuffle question order">Shuffle Qs</button>
+      <button id="btnShuffleOpt" class="btn btn-ghost" type="button" title="Shuffle options A-D">Shuffle A–D</button>
+      <button id="btnSummary" class="btn btn-gold" type="button">Score Report</button>
+      <button id="btnTheme" class="btn btn-ghost" type="button" title="Toggle Dark/Light Theme">Light Mode</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Deck Tabs -->
+  <div id="deckTabs" class="deck-tabs"></div>
+
+  <!-- Stats Strip -->
+  <div class="stats-strip">
+    <div class="stat-card">
+      <div class="stat-label">Answered</div>
+      <div id="statAnswered" class="stat-value">0 / 107</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Correct</div>
+      <div id="statCorrect" class="stat-value ok">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Incorrect</div>
+      <div id="statWrong" class="stat-value err">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Accuracy</div>
+      <div id="statAccuracy" class="stat-value">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Flagged / Timer</div>
+      <div id="statFlagTimer" class="stat-value gold">0 · 00:00</div>
+    </div>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="progress-wrap">
+    <div id="progressFill" class="progress-fill"></div>
+  </div>
+
+  <!-- Summary / Report Panel -->
+  <section id="summaryPanel" class="summary-panel">
+    <div class="summary-header">
+      <div>
+        <h2 id="summaryTitle">Performance Breakdown Across All 6 Lectures</h2>
+        <p id="summarySub" style="color:var(--muted); font-size:0.9rem; margin-top:3px;"></p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="btnReviewWrong" class="btn btn-primary" type="button">Practice Incorrect Only</button>
+        <button id="btnCloseSummary" class="btn" type="button">Back to Quiz</button>
+      </div>
+    </div>
+    <div id="deckBreakdown" class="deck-breakdown"></div>
+  </section>
+
+  <!-- Main Layout -->
+  <div class="layout">
+    <!-- Question Card -->
+    <section class="card" id="quizCard">
+      <div id="cardContent"></div>
+      <div class="card-footer" id="cardFooter">
+        <div class="nav-group">
+          <button id="btnPrev" class="btn" type="button">&larr; Previous</button>
+          <button id="btnNext" class="btn btn-primary" type="button">Next &rarr;</button>
+        </div>
+        <div class="nav-group">
+          <button id="btnFlag" class="btn btn-flag" type="button">Flag Question</button>
+          <button id="btnSubmitExam" class="btn btn-gold" type="button" style="display:none;">Submit Exam &amp; Grade</button>
+          <button id="btnReset" class="btn btn-danger" type="button">Reset Progress</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sidebar Navigator -->
+    <aside class="sidebar">
+      <h3>
+        <span>Question Navigator</span>
+        <span id="navCount" class="pill">107</span>
+      </h3>
+      <input id="searchBox" class="search-input" type="search" placeholder="Search topic, formula, slide..." />
+      <div class="filter-pills">
+        <button class="filter-pill active" data-filter="all" type="button">All</button>
+        <button class="filter-pill" data-filter="unanswered" type="button">Unanswered</button>
+        <button class="filter-pill" data-filter="wrong" type="button">Wrong</button>
+        <button class="filter-pill" data-filter="flagged" type="button">Flagged</button>
+      </div>
+      <div id="qGrid" class="q-grid"></div>
+      <div class="legend">
+        <span><i class="dot-sample" style="background:var(--ok);"></i>Correct</span>
+        <span><i class="dot-sample" style="background:var(--err);"></i>Wrong</span>
+        <span><i class="dot-sample" style="background:var(--gold);"></i>Flagged</span>
+      </div>
+      <div class="shortcuts">
+        Shortcuts: <kbd>A</kbd>–<kbd>D</kbd> or <kbd>1</kbd>–<kbd>4</kbd> answer · <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> navigate · <kbd>F</kbd> flag
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script>
+const RAW_QUESTIONS = [{"id": 1, "deck": 1, "deck_name": "Data Preprocessing for AI in Cybersecurity", "slide": "Slide 3", "topic": "Workflow & Fitting Rules", "question": "In the cybersecurity preprocessing workflow, which step is a fixed rule that does NOT need to be fitted on training data?", "options": ["Converting mixed timestamps into a single UTC timezone", "Computing median byte counts for missing-value filling", "Learning the scaling range and mean for numeric fields", "Selecting the active category list for one-hot coding"], "answer": 0, "explanation": "Slide 3 distinguishes learned steps (imputation values, scaling parameters, encoder categories, feature selection/resampling—all fitted on training data only) from fixed rules (parsing timestamps to UTC, normalizing 'tcp' to 'TCP', and validity checks like port 0–65535 and duration >= 0)."}, {"id": 2, "deck": 1, "deck_name": "Data Preprocessing for AI in Cybersecurity", "slide": "Slide 4", "topic": "Source vs Format vs Feature Type", "question": "How do 'data source', 'storage format', and 'feature type' differ when analyzing security logs?", "options": ["Source is origin, format is storage layout, type is field meaning", "Source is row schema, format is class name, type is packet count", "Source is table ID, format is protocol code, type is host device", "Source is file type, format is sensor name, type is measure unit"], "answer": 0, "explanation": "Slide 4 explains that Data source = where data comes from (e.g., firewall, DNS server), Storage format = how it is written down (e.g., CSV, JSON, PCAP), and Feature type = what a field means (e.g., count, category, timestamp). One JSON firewall log can hold all feature types at once."}, {"id": 3, "deck": 1, "deck_name": "Data Preprocessing for AI in Cybersecurity", "slide": "Slide 5", "topic": "Cybersecurity Data Sources", "question": "Which cybersecurity data source specifically provides conversation summaries such as duration, total bytes, and packet counts?", "options": ["Endpoint telemetry recording running processes and scripts", "Raw packet captures storing full headers and payload bytes", "Network-flow records summarizing traffic between endpoints", "Authentication logs tracking user logins and access rights"], "answer": 2, "explanation": "Slide 5 lists six common sources: packet captures (packet-level detail), network-flow records (conversation summaries: duration, bytes, packets), DNS/HTTP/firewall/IDS logs, authentication/OS logs, endpoint/process telemetry, and email/phishing data."}, {"id": 4, "deck": 1, "deck_name": "Data Preprocessing for AI in Cybersecurity", "slide": "Slide 6", "topic": "Feature Types & Key Questions", "question": "When inspecting a textual security field such as a URL, DNS query, or log message, what is the primary preprocessing question?", "options": ["Whether target labels apply per flow or per raw packet", "Whether numeric duration uses seconds or milliseconds", "Whether punctuation symbols carry meaningful signals", "Whether zero represents a genuine count of zero events"], "answer": 2, "explanation": "Slide 6 pairs each of the 9 feature types with its key question: Numerical count ('Is 0 a real zero?'), Numerical measurement ('What unit? Skewed?'), Textual ('Is punctuation meaningful?'), Identifier ('Behaviour or memorization?'), Target label ('At what level is it assigned?')."}, {"id": 5, "deck": 1, "deck_name": "Data Preprocessing for AI in Cybersecurity", "slide": "Slide 7", "topic": "Numbers That Are Not Quantities", "question": "Why should dst_port = 443 and protocol number 6 (TCP) vs 17 (UDP) NOT be treated as continuous numerical quantities?", "options": ["Because averages and ratios on service codes are meaningless", "Because port and protocol integers fail to load in CSV files", "Because tree classifiers reject integer inputs during splits", "Because scaling small integers always causes zero division"], "answer": 0, "explanation": "Slide 7 highlights 'Stored as a Number != Means a Quantity': dst_port = 443 is a service label (HTTPS), so averaging 22 and 443 to 232.5 is meaningless, and protocol 17 (UDP) is not 'almost three times' 6 (TCP). Treat ports as categories or task-specific groups."}, {"id": 6, "deck": 1, "deck_name": "Data Preprocessing for AI in Cybersecurity", "slide": "Slide 9", "topic": "Initial Data Inspection", "question": "What should you do FIRST during initial inspection before applying any cleaning or transformations to a security dataset?", "options": ["Oversample minority attack rows to balance training labels", "Check shape, units, missingness, ranges, copies, and times", "Drop every row whose byte count exceeds the 99th percentile", "Replace missing values with zero and scale numeric columns"], "answer": 1, "explanation": "Slide 9 ('Inspect Before You Change Anything') lists 7 checks: dimensions & definitions, types & units, missing values, class distribution, numerical ranges (impossible/extreme values), duplicates & overlaps, and timestamp order & coverage."}, {"id": 7, "deck": 1, "deck_name": "Data Preprocessing for AI in Cybersecurity", "slide": "Slide 10 & 34", "topic": "Four Meanings of Missing Values", "question": "A firewall log has blank values for http_user_agent on DNS records because HTTP headers do not apply to DNS. What is the best action?", "options": ["Fill every blank cell using the full dataset column average", "Mark it with a not-applicable indicator or explicit category", "Replace every blank cell with zero across all firewall rows", "Delete every DNS record so no column ever stays unpopulated"], "answer": 1, "explanation": "Slides 10 and 34 distinguish 4 meanings of missingness: Unknown (use 'unknown' category), Not applicable (use an indicator/category, not a fake value), Legitimate zero (keep 0), and Sensor/parsing failure (impute from training median + missingness flag)."}, {"id": 8, "deck": 1, "deck_name": "Data Preprocessing for AI in Cybersecurity", "slide": "Slide 11", "topic": "Duplicates vs Security Evidence", "question": "A dataset contains 30 identical rows of failed SSH logins from one IP within one minute. How should you handle them?", "options": ["Delete all 29 repeated rows automatically to cut training size", "Merge all 30 rows into one synthetic flow using median duration", "Relabel repeated rows as benign because scanners resend packets", "Keep them unless IDs, time precision, or sensors confirm copies"], "answer": 3, "explanation": "Slide 11 stresses that repeated activity (like 30 failed SSH logins in 1 minute or port scans) is often the pattern of the attack itself! Only remove duplicates after checking unique event/flow IDs, timestamp precision (seconds vs microseconds), and collector/sensor names."}, {"id": 9, "deck": 1, "deck_name": "Data Preprocessing for AI in Cybersecurity", "slide": "Slide 12 & 28", "topic": "Invalid vs Inconsistent Values", "question": "A flow record shows duration_ms = -40 and another shows proto = 'tcp'. Which cleaning decision correctly follows 'correct, do not invent'?", "options": ["Keep -40 unchanged for trees and treat 'tcp' separate from 'TCP'", "Change -40 to +40 assuming a sign typo and drop lowercase 'tcp'", "Replace -40 with zero ms and encode lowercase 'tcp' as 'unknown'", "Mark -40 missing with an invalid flag and normalize 'tcp'->'TCP'"], "answer": 3, "explanation": "Slides 12 and 28 distinguish safe known-format corrections ('tcp' -> 'TCP', documented unit conversion) from impossible values (negative duration, port > 65535, malformed timestamps), which must NEVER be guessed/invented—mark them missing + invalid flag and check the collector."}, {"id": 10, "deck": 1, "deck_name": "Data Preprocessing for AI in Cybersecurity", "slide": "Slide 13 & 35", "topic": "Outliers in Cybersecurity", "question": "A workstation uploads 40 GB to an unknown external IP at 03:00, far above all training values. What should preprocessing do?", "options": ["Keep the observation unchanged and flag it for review work", "Delete the extreme flow so it cannot distort model weights", "Replace the byte count with the training median flow bytes", "Clip the byte count down to the 99th training percentile"], "answer": 0, "explanation": "Slides 13, 28, and 35 emphasize that context decides whether an outlier is an error (bytes = -1), legitimate rare activity (40 GB nightly backup to known server), or possible data exfiltration (40 GB to unknown external IP at 03:00). Never clip or delete outliers automatically; keep and flag for investigation."}, {"id": 11, "deck": 1, "deck_name": "Data Preprocessing for AI in Cybersecurity", "slide": "Slide 14", "topic": "Label Quality Problems", "question": "Which statement accurately describes best practice for handling security dataset label quality issues?", "options": ["Keep an uncertain status and align labels with predictions", "Force uncertain analyst events into the majority category", "Copy session-level attack labels onto every single packet", "Treat every unlabelled network record as confirmed benign"], "answer": 0, "explanation": "Slide 14 covers four label issues: inconsistent spelling (map to canonical name), incorrect labels (review & document), uncertain labels (keep 'uncertain', do not force a class), and wrong level (align labels with the unit being predicted). Critically, unlabelled != benign because undetected attacks may hide there."}, {"id": 12, "deck": 1, "deck_name": "Data Preprocessing for AI in Cybersecurity", "slide": "Slide 15", "topic": "Numerical Scaling Options", "question": "When raw byte counts are [200, 400, 600, 800, 1,000,000], how do Robust scaling and log10(1 + x) behave compared to Min-Max?", "options": ["Min-Max spreads ordinary flows widely while Robust merges them", "Standardization ignores extreme flows by using only the median", "Log transform drops the million-byte flow to fix heavy skewing", "Robust keeps ordinary flows apart and log shrinks the huge gap"], "answer": 3, "explanation": "Slide 15 shows that one huge 1,000,000-byte flow causes Min-Max (0.0000–0.0006) and Standardization (-0.50) to squeeze ordinary flows together. Robust scaling (median & IQR) keeps ordinary flows apart, while log10(1 + x) preserves order and shrinks the gap without deleting the huge flow."}, {"id": 13, "deck": 1, "deck_name": "Data Preprocessing for AI in Cybersecurity", "slide": "Slide 16", "topic": "Safe Scaling Practices", "question": "After fitting a Min-Max scaler on training bytes (200 to 1,000,000), a new test flow has 3,000,000 bytes (scaled value ≈ 3.0). What is true?", "options": ["Refit Min-Max using the test flow so outputs stay inside 0–1", "Use tree models only since scaling always distorts test flows", "Keep the scaled value 3.0 since out-of-range values may matter", "Clip the scaled value back to 1.0 since Min-Max caps values"], "answer": 2, "explanation": "Slide 16 notes that Min-Max output on unseen data is NOT guaranteed to stay within 0–1, and values exceeding the training range should be kept because they may be the exact anomaly that matters. Also, distance/gradient models need scaling while tree models usually do not, and use log(1+x) for zeros after fixing negatives."}, {"id": 14, "deck": 1, "deck_name": "Data Preprocessing for AI in Cybersecurity", "slide": "Slide 17", "topic": "Categorical Encoding", "question": "Why is one-hot encoding (fitted on training data with an unseen-value plan) preferred over integer codes (TCP=1, UDP=2, ICMP=3) for protocols?", "options": ["Integer codes invent false ordering such as TCP < UDP < ICMP", "One-hot encoding needs no fitting step on training partitions", "One-hot encoding handles thousands of raw IP addresses cleanly", "Integer codes stop linear models from fitting binary targets"], "answer": 0, "explanation": "Slide 17 shows that integer codes imply a false order (TCP < UDP < ICMP and 'UDP is halfway'). One-hot encoding fits low-cardinality categories on training data and handles unseen test values (e.g., SCTP) via all zeros or an 'other/infrequent' column. Never one-hot every IP, URL, or hostname."}, {"id": 15, "deck": 1, "deck_name": "Data Preprocessing for AI in Cybersecurity", "slide": "Slide 18 & 32", "topic": "IP Addresses, Ports & Identifiers", "question": "Why should raw IP addresses, 40,000 usernames, or filenames like 'attack_day3.pcap' NOT be fed directly as raw features?", "options": ["They convert every numeric measurement into a nominal category", "They cause host memorization or label leakage instead of behavior", "They automatically force decision trees to underfit benign flows", "They cannot be stored as strings inside Python dictionary tables"], "answer": 1, "explanation": "Slides 18, 31, and 32 warn that raw IPs/usernames lead to memorizing specific hosts (failing when an attacker changes IP), converting IP to an integer is not a meaningful measurement, and session IDs or filenames like 'attack_day3.pcap' leak the label. Instead derive internal/external flags, port groups, or per-host/per-user behaviour."}, {"id": 16, "deck": 1, "deck_name": "Data Preprocessing for AI in Cybersecurity", "slide": "Slide 19 & 21", "topic": "Temporal Features & Feature Engineering", "question": "When building behavioral time-window features such as failed_logins_5m and distinct_ports_1m, what rule MUST be obeyed?", "options": ["Assign zero-packet divisions a zero byte-per-packet ratio value", "Center each window on prediction time to include future context", "Look backward only using events available up to prediction time", "Keep mixed local time zones so regional work hours stay intact"], "answer": 2, "explanation": "Slides 19 and 21 require converting timestamps to UTC, sorting chronologically, and aggregating windows backward only (never using future events after prediction time). Also, ratios like bytes_per_packet or in_out_ratio must use safe division (denominator = 0 -> missing + indicator flag)."}, {"id": 17, "deck": 1, "deck_name": "Data Preprocessing for AI in Cybersecurity", "slide": "Slide 20", "topic": "Text & Log Preprocessing Pitfalls", "question": "Why can aggressive text cleaning (removing punctuation, lowercasing everything, dropping rare tokens) break security detection?", "options": ["It erases SQLi punctuation, case-sensitive paths, or rare attacks", "It blocks structured parsers from extracting source IP addresses", "It expands vocabulary sizes too quickly for sparse TF-IDF grids", "It turns every benign syslog entry into an exact duplicate event"], "answer": 0, "explanation": "Slide 20 ('Careful: cleaning can delete the attack') gives three examples: removing punctuation erases SQL-injection `'--` in `/login.php?id=1'--`, lowercasing breaks case-sensitive URL paths/file names, and deleting rare tokens can remove a never-seen attack command or domain. Parse structured fields first, then tokenize and represent."}, {"id": 18, "deck": 1, "deck_name": "Data Preprocessing for AI in Cybersecurity", "slide": "Slide 22", "topic": "Deployment-Matched Splitting", "question": "Your intrusion detector will run next month on the same network. Which split strategy best matches deployment, and why add a gap?", "options": ["Group-based split with a gap so duplicate timestamps disappear", "Random split with a gap so every attack class fills every fold", "Stratified split with a gap so train and test share host logs", "Time-based split with a gap so windows do not cross boundaries"], "answer": 3, "explanation": "Slide 22 explains that a time-based split simulates training on the past and detecting in the future (matching next month on the same network), and a gap buffer prevents time windows and related flows from crossing the train/validation boundary. Group-based splits simulate unseen hosts/users/sessions."}, {"id": 19, "deck": 1, "deck_name": "Data Preprocessing for AI in Cybersecurity", "slide": "Slide 23 & 24", "topic": "Data Leakage & Correct Pipeline", "question": "Which preprocessing pipeline prevents data leakage during model training and cross-validation?", "options": ["Impute full dataset median -> split -> train -> balance test set", "Split first -> fit learned steps on train -> transform val/test", "Select features using test labels -> split -> scale -> evaluate", "Scale all rows -> oversample attacks -> split -> train -> test"], "answer": 1, "explanation": "Slides 23–24 show that scaling, feature selection, or resampling before splitting leaks test information and inflates evaluation scores. Always split first, fit learned steps on training data only (or inside each CV fold using a scikit-learn Pipeline), transform val/test unchanged, and test once."}, {"id": 20, "deck": 1, "deck_name": "Data Preprocessing for AI in Cybersecurity", "slide": "Slide 25 & 26", "topic": "Class Imbalance & SMOTE Pitfall", "question": "What happens if you apply standard SMOTE directly to destination ports 22 and 443, or if you rebalance the test set?", "options": ["SMOTE invents impossible ports like 232.5 and balanced tests lie", "SMOTE deletes duplicate benign flows while keeping class ratios", "SMOTE generates valid intermediate ports and boosts test realism", "SMOTE adjusts class weights without changing feature coordinates"], "answer": 0, "explanation": "Slides 25–26 warn that SMOTE interpolates between neighbors and can invent impossible values like port 232.5 (between 22 and 443)—respect semantics or use class weights. Also, resample ONLY training data; a balanced test set does not represent real operating conditions. Evaluate with precision, recall, F1, and PR curves."}, {"id": 21, "deck": 1, "deck_name": "Data Preprocessing for AI in Cybersecurity", "slide": "Slide 28 & 29", "topic": "Worked Example: ICMP Port & Log vs Scaler", "question": "In the 8-row worked example, Row 7 is ICMP with port = n/a and Row 8 is 48 MB at 02:00. Which treatment and train-fit rule is right?", "options": ["Impute mean port and delete Row 8; fit log(1+x) on all data", "Drop ICMP row and replace 48 MB with median; fit no steps", "Set port_applicable=0, keep/log 48 MB; log=no, scaler=fit", "Set port=0 and clip 48 MB; fit log(1+x) and scaler on train"], "answer": 2, "explanation": "Slides 28–29 show: for ICMP with port n/a, use one-hot 'other/infrequent' (category list fitted on train) and `port_applicable = 0` (NOT `port = 0`!); for Row 8 (48 MB at 02:00), keep without clipping, flag for analyst review, and apply `log(1+x)` (fixed rule—NO fitting) before scaling (fitted on training only)."}, {"id": 22, "deck": 2, "deck_name": "Introduction to Artificial Intelligence", "slide": "Slide 4 & 11", "topic": "Definition of AI & AI vs ML", "question": "How is Artificial Intelligence defined in the lecture, and what are its three core simulated human intelligence processes?", "options": ["Automating databases via indexing, querying, and packet sorting", "Simulating intelligence via learning, reasoning, self-correction", "Replicating emotions via intuition, dreaming, and moral feelings", "Executing static rules via compiling, debugging, and CPU caching"], "answer": 1, "explanation": "Slide 4 defines AI as the simulation of human intelligence processes by machines—specifically Learning, Reasoning, and Self-correction. Slide 11 adds that AI is the broader concept of 'smart' machines, ML is a subset learning from data, and current AI does not think like a human."}, {"id": 23, "deck": 2, "deck_name": "Introduction to Artificial Intelligence", "slide": "Slide 5", "topic": "Types of AI by Capability", "question": "Which trio correctly represents the three types of Artificial Intelligence categorized by capability?", "options": ["Supervised AI, Unsupervised AI, and Reinforcement Learning AI", "Linear AI, Convolutional AI, and Adversarial Generative AI", "Narrow AI, General AI, and Superintelligent AI by capability", "Reactive AI, Symbolic AI, and Distributed Cloud-Based AI bots"], "answer": 2, "explanation": "Slide 5 classifies AI by capability into three categories: Narrow AI (designed for a specific task), General AI (possesses general cognitive abilities), and Superintelligent AI (the third category on the capability scale)."}, {"id": 24, "deck": 2, "deck_name": "Introduction to Artificial Intelligence", "slide": "Slide 6 & 7", "topic": "AI History Milestones & Eras", "question": "Which historical milestone pairing from the AI timeline is completely accurate?", "options": ["1956 Turing wrote paper; 1986 ELIZA launched first chatbot", "1966 Hinton led backprop; 1997 ELIZA launched as a chatbot", "1950 Dartmouth coined AI; 1966 IBM Deep Blue beat Kasparov", "1950 Turing paper; 1956 Dartmouth coined AI; 1986 backprop"], "answer": 3, "explanation": "Slide 6 lists the 5 milestones: 1950 Turing's paper 'Computing Machinery and Intelligence', 1956 Dartmouth Conference (term 'AI' coined), 1966 ELIZA (first chatbot), 1986 Hinton popularizes backpropagation, 1997 IBM's Deep Blue defeats Kasparov. Slide 7 groups eras into 1950s (Early days), 1980s–90s (Golden age: expert systems & neural networks), and Modern era (Deep learning)."}, {"id": 25, "deck": 2, "deck_name": "Introduction to Artificial Intelligence", "slide": "Slide 8 & 9", "topic": "AI Applications & Future", "question": "Beyond ML, NLP, and Computer Vision advances, what does the lecture identify as crucial in shaping the future of AI?", "options": ["Replacing statistical metrics with rule-based expert tables", "Ethical considerations and regulations shaping future AI use", "Restricting deep neural networks to university research labs", "Removing all human oversight from autonomous financial tools"], "answer": 1, "explanation": "Slide 9 highlights Machine Learning, NLP, and Computer Vision as pillars of the future of AI, and specifically emphasizes that 'Ethical considerations and regulations will be crucial in shaping the future of AI.' Slide 8 covers applications in Healthcare, Finance, Transportation, voice assistants, image recognition, and predictive analytics."}, {"id": 26, "deck": 2, "deck_name": "Introduction to Artificial Intelligence", "slide": "Slide 10", "topic": "AI Development Lifecycle", "question": "In the 9-step AI development workflow, what immediately follows 'Deploy Model'?", "options": ["Collect Data and then permanently freeze all model weights", "Monitor Performance and then Improve Model in a feedback", "Preprocess Data and then split tables into training folds", "Choose Algorithm and then loop straight to Define Problem"], "answer": 1, "explanation": "Slide 10 presents the 9 steps in order: 1 Define Problem -> 2 Collect Data -> 3 Preprocess Data -> 4 Choose Algorithm -> 5 Train Model -> 6 Test Model -> 7 Deploy Model -> 8 Monitor Performance -> 9 Improve Model (which feeds back into the cycle)."}, {"id": 27, "deck": 2, "deck_name": "Introduction to Artificial Intelligence", "slide": "Slide 13–18", "topic": "Data Preprocessing Steps & Split", "question": "In Part 2 of Introduction to AI, what are the 5 preprocessing steps and the illustrated train/validation/test split ratio?", "options": ["Collection, Cleaning, Transform, Reduction, Split (70/15/15)", "Inspection, Encoding, Sampling, Deployment, Audit (50/25/25)", "Scraping, Filtering, Compression, Clustering, Test (60/20/20)", "Ingestion, Parsing, Scaling, Pruning, Compilation (90/5/5)"], "answer": 0, "explanation": "Slides 14–17 list the 5 steps in order: Data Collection, Data Cleaning, Data Transformation (Min-Max / Z-score, encoding), Data Reduction (feature selection, PCA), and Data Splitting (70% Training, 15% Validation, 15% Test). Tools mentioned on Slide 13: Pandas, NumPy, Scikit-learn; best practices on Slide 18: Automate, Document, Update."}, {"id": 28, "deck": 2, "deck_name": "Introduction to Artificial Intelligence", "slide": "Slide 19 & 20", "topic": "ML Definitions & Three ML Types", "question": "How does Machine Learning distinguish between an 'Algorithm' and a 'Model'?", "options": ["An algorithm needs unlabeled data; a model needs fixed rules", "An algorithm is the raw table; a model is the Python library", "An algorithm scores test rows; a model collects raw features", "An algorithm is learning rules; a model is its trained output"], "answer": 3, "explanation": "Slide 19 defines Algorithm as rules or instructions that help an AI system learn on its own, Model as the output of an algorithm that has been trained on data, and Training Data as the dataset used to train the model."}, {"id": 29, "deck": 2, "deck_name": "Introduction to Artificial Intelligence", "slide": "Slide 24–27", "topic": "Supervised Learning: Classification vs Regression", "question": "In supervised learning, how do classification and regression tasks differ?", "options": ["Classification uses unlabeled data; regression uses labeled data", "Classification minimizes loss; regression maximizes cluster gaps", "Classification predicts classes; regression predicts real values", "Classification fits only text; regression fits only image arrays"], "answer": 2, "explanation": "Slide 26 contrasts Classification (predicts categorical outputs, e.g., spam vs not spam) with Regression (predicts continuous outputs, e.g., house prices). Common algorithms include Linear Regression, Logistic Regression, Decision Trees, Random Forests, and SVM. Slide 27 notes unstructured data works too after converting to structured format."}, {"id": 30, "deck": 2, "deck_name": "Introduction to Artificial Intelligence", "slide": "Slide 28 & 29", "topic": "Unsupervised Learning", "question": "Which group consists exclusively of unsupervised learning methods listed in the lecture, and can unsupervised learning classify directly?", "options": ["Linear Regression, Trees, Lasso; classifies directly always", "K-means, PCA, t-SNE, Autoencoders; cannot classify directly", "ARIMA, Prophet, Smoothing; cannot group unlabeled patterns", "Logistic Regression, SVM, Forests; classifies directly well"], "answer": 1, "explanation": "Slide 28 lists K-means Clustering, Hierarchical Clustering, PCA, t-SNE, and Autoencoders. Slide 29 clarifies that unsupervised learning is NOT used directly for classification, though clustering can inform classification tasks; applications include customer segmentation, anomaly detection, and recommendation systems."}, {"id": 31, "deck": 2, "deck_name": "Introduction to Artificial Intelligence", "slide": "Slide 30–32", "topic": "Reinforcement Learning Concepts", "question": "In Reinforcement Learning, what is the role of the 'Policy' versus the 'Value function'?", "options": ["Policy stores training labels; value function adds random noise", "Policy picks actions from states; value function estimates gain", "Policy sets environment rules; value function counts episodes", "Policy penalizes large weights; value function prunes branches"], "answer": 1, "explanation": "Slide 30 defines Agent (learner/decision maker), Environment (what agent interacts with), Action (choices), State (snapshot of environment), Reward (feedback), Policy (strategy for choosing actions from states), and Value function (estimates expected return of being in a state)."}, {"id": 32, "deck": 2, "deck_name": "Introduction to Artificial Intelligence", "slide": "Slide 32 & 73", "topic": "Exploration vs Exploitation", "question": "What does the 'exploration-exploitation trade-off' mean in Reinforcement Learning?", "options": ["Choosing between supervised class labels and unlabeled clusters", "Reducing network depth vs adding extra convolutional filter maps", "Balancing training set size against validation split percentages", "Trying new actions for higher rewards vs using known good ones"], "answer": 3, "explanation": "Slides 32 and 73 define the exploration-exploitation trade-off as balancing exploring new actions to discover potentially better rewards against exploiting actions already known to yield high rewards."}, {"id": 33, "deck": 2, "deck_name": "Introduction to Artificial Intelligence", "slide": "Slide 34 & 36", "topic": "AUC-ROC & F1 Score", "question": "What does the AUC-ROC metric represent when evaluating a classification model?", "options": ["The harmonic mean combining precision and recall into one score", "The trade-off between true positive and false positive rates", "The ratio of correctly left-alone negatives over normal rows", "The squared penalty applied to correlated regression weights"], "answer": 1, "explanation": "Slides 34 and 36 define AUC-ROC as the trade-off between true positive rate and false positive rate, representing the model's ability to distinguish between classes (a higher AUC means better performance)."}, {"id": 34, "deck": 2, "deck_name": "Introduction to Artificial Intelligence", "slide": "Slide 37–40", "topic": "Overfitting vs Underfitting", "question": "A model achieves high training accuracy, low validation accuracy, and a large train-validation loss gap. What is happening and how do you fix it?", "options": ["Overfitting: apply cross-validation, regularization, or dropout", "Underfitting: increase model complexity and add useful features", "Data leakage: shrink training sets and delete validation folds", "Underfitting: train longer and weaken overly strong penalties"], "answer": 0, "explanation": "Slides 37–39 contrast Overfitting (learns noise/outliers; high train accuracy, low val/test accuracy, large loss gap -> fix with cross-validation, pruning trees, L1/L2 regularization, dropout) vs Underfitting (too simple; poor train & test accuracy, high bias -> fix by increasing complexity, adding features, reducing regularization, training longer). Slide 40 adds: if neither, collect more data."}, {"id": 35, "deck": 2, "deck_name": "Introduction to Artificial Intelligence", "slide": "Slide 41–43", "topic": "L1, L2, and Elastic Net Regularization", "question": "How do L1 (Lasso), L2 (Ridge), and Elastic Net regularization differ?", "options": ["L1 clips outliers first; L2 scales values; Elastic encodes text", "L1 uses w^2 for smoothing; L2 zeroes weights; Elastic cuts rows", "L1 uses |w| for feature selection; L2 uses w^2; Elastic blends", "L1 deepens decision trees; L2 adds nodes; Elastic prunes leaves"], "answer": 2, "explanation": "Slides 41–43 explain: L1 (Lasso) penalizes the absolute value of coefficients and can drive some weights to exact zero (performing feature selection); L2 (Ridge) penalizes the squared value of coefficients; Elastic Net combines both and is ideal when multiple features are correlated with the target."}, {"id": 36, "deck": 2, "deck_name": "Introduction to Artificial Intelligence", "slide": "Slide 45–47", "topic": "Clustering Goal, Algorithms & Evaluation", "question": "What is the primary objective of clustering, and which tools evaluate cluster quality or help choose the optimal number of clusters?", "options": ["Minimize intra-cluster and maximize inter-cluster; Silhouette", "Minimize squared prediction error on continuous outputs; Lasso", "Maximize intra-cluster and minimize inter-cluster; F1 and AUC", "Maximize cumulative rewards over discrete episodes; Value net"], "answer": 0, "explanation": "Slides 45–47 state clustering's goal is minimizing distance within clusters and maximizing distance between clusters. Evaluation uses Silhouette Score and Davies-Bouldin Index; the Elbow method plots explained variance vs cluster count to pick k. Algorithms: Hierarchical, K-Means, DBSCAN (density-based with noise), and GMM."}, {"id": 37, "deck": 2, "deck_name": "Introduction to Artificial Intelligence", "slide": "Slide 48 & 49", "topic": "Dimensionality Reduction: PCA vs t-SNE", "question": "How does Principal Component Analysis (PCA) compare to t-SNE for dimensionality reduction?", "options": ["PCA needs class labels; t-SNE runs solely on sequential logs", "PCA is non-linear and slow; t-SNE is linear for large datasets", "PCA raises overfitting risk; t-SNE compresses rows to one bit", "PCA is linear keeping variance; t-SNE is non-linear for plots"], "answer": 3, "explanation": "Slides 48–49 list benefits of dimensionality reduction (better performance, lower computational cost, less overfitting) and techniques (PCA, LDA, t-SNE, Autoencoder, SVD). PCA is linear, suits large datasets, and preserves variance; t-SNE is non-linear, excels at visualization, and is heavier to compute."}, {"id": 38, "deck": 2, "deck_name": "Introduction to Artificial Intelligence", "slide": "Slide 50 & 51", "topic": "Time Series Forecasting", "question": "In time series forecasting, what are 'autocorrelation' and 'seasonality', and what does ARIMA stand for?", "options": ["Feature scaling, missing periods; Adaptive Recursive Index MA", "Median filtering, random spikes; Auto Regression In-Memory AI", "Gradient decay, sudden shifts; Aggregate Recurrent Input Model", "Lag correlation, regular cycles; AutoRegressive Integrated MA"], "answer": 3, "explanation": "Slides 50–51 define Autocorrelation as correlation of a signal with a delayed copy, Seasonality as regular patterns at specific intervals, and ARIMA as AutoRegressive Integrated Moving Average (alongside Exponential Smoothing, LSTM, Prophet, and Hybrid models)."}, {"id": 39, "deck": 2, "deck_name": "Introduction to Artificial Intelligence", "slide": "Slide 52–54", "topic": "Anomaly Detection", "question": "Which algorithm recommendation from the Anomaly Detection section is accurate?", "options": ["Isolation Forest fits high-dim data; clustering fits spatial", "PCA catches fraud directly; Ridge detects missing log entries", "Naive Bayes fits unlabeled data; K-Means needs binary targets", "Linear Regression fits high-dim data; ARIMA fits spatial data"], "answer": 0, "explanation": "Slides 52–54 list statistical tests, ML algorithms (Isolation Forest, One-Class SVM), and clustering (DBSCAN). Slide 54 explicitly notes Isolation Forest suits high-dimensional data while clustering may suit spatial data, and anomaly detection applies to fraud, intrusion detection, manufacturing faults, and quality control."}, {"id": 40, "deck": 2, "deck_name": "Introduction to Artificial Intelligence", "slide": "Slide 55–57", "topic": "Predictive Analytics & Federated Learning", "question": "How does Federated Learning preserve data privacy while training a shared global model?", "options": ["It sends encrypted raw datasets to one central cloud database", "It keeps data on local devices and shares only model updates", "It trains isolated local models that never exchange gradients", "It drops personal columns before running centralized k-means"], "answer": 1, "explanation": "Slide 57 highlights 4 pillars of Federated Learning: Data Privacy (sensitive data stays local), Decentralization (training across many devices, no central data), Efficient communication (only model updates/gradients shared), and Personalization (tailored to local data). Slides 55–56 cover Predictive Analytics, Data Mining, and Regression Analysis."}, {"id": 41, "deck": 2, "deck_name": "Introduction to Artificial Intelligence", "slide": "Slide 59–63", "topic": "Deep Learning & Neural Network Components", "question": "Inside a deep neural network, what are the distinct roles of the activation function, loss function, and optimizer?", "options": ["Activation splits datasets; loss encodes text; optimizer tracks", "Activation clips outliers; loss picks features; optimizer prunes", "Activation scales raw inputs; loss drops nodes; optimizer plots", "Activation adds nonlinearity; loss scores error; optimizer tunes"], "answer": 3, "explanation": "Slide 59 defines Activation Functions (add non-linearity to learn complex patterns), Loss Function (measures predicted vs actual output), and Optimizer (adjusts weights to minimize loss). Slides 62–63 also cover neurons, weights, forward propagation, and preventing overfitting via dropout, regularization, and early stopping."}, {"id": 42, "deck": 2, "deck_name": "Introduction to Artificial Intelligence", "slide": "Slide 64–66", "topic": "Convolutional Neural Networks (CNNs)", "question": "In a Convolutional Neural Network (CNN) for image classification, what is the purpose of the Pooling layer and of Data Augmentation?", "options": ["Pooling shrinks maps keeping key cues; augmentation boosts vigor", "Pooling replaces activations; augmentation skips normalization", "Pooling enlarges image grids; augmentation deletes noisy pixels", "Pooling flattens text tokens; augmentation drops validation sets"], "answer": 0, "explanation": "Slides 64–66 describe CNN layers (Input -> Convolution applying filters to build feature maps -> Activation like ReLU/Sigmoid/Tanh -> Pooling like MaxPooling2D reducing size while keeping key features -> Flatten -> Fully Connected Dense/Softmax). Training best practices include data augmentation for robustness, input normalization, and transfer learning with pre-trained models."}, {"id": 43, "deck": 2, "deck_name": "Introduction to Artificial Intelligence", "slide": "Slide 67 & 68", "topic": "Recurrent Neural Networks (RNNs)", "question": "How are RNNs trained over time steps, what is their key limitation on long sequences, and which variants address it?", "options": ["Trained by K-Means; hurt by high bias; fixed by Ridge penalties", "Trained by BPTT; hurt by vanishing gradients; fixed by LSTM/GRU", "Trained by PCA; hurt by mode collapse; fixed by MaxPooling net", "Trained by SMOTE; hurt by sparse rows; fixed by Naive Bayes net"], "answer": 1, "explanation": "Slides 67–68 explain that RNNs handle sequential data via hidden-layer loops (memory) and train with BPTT (Backpropagation Through Time—unrolling across time steps). They struggle with long-term dependencies and vanishing/exploding gradients; LSTM or GRU architectures solve long-sequence issues."}, {"id": 44, "deck": 2, "deck_name": "Introduction to Artificial Intelligence", "slide": "Slide 69–71", "topic": "Generative Adversarial Networks (GANs)", "question": "In a GAN (introduced by Ian Goodfellow in 2014), what do the two networks do, and what are common GAN challenges and metrics?", "options": ["Generator makes fakes, Discriminator judges; mode collapse; FID", "Encoder shrinks images, Decoder labels; underfitting; MSE & MAE", "Filter scans grids, Pooler cuts size; high bias; Elbow & Score", "Agent chooses moves, Critic tags rows; data leakage; Kappa/MCC"], "answer": 0, "explanation": "Slides 69–71 cover GANs (Goodfellow et al., 2014): Generator turns random noise into fake samples to fool the Discriminator, which judges real vs fake. Challenges: mode collapse, training instability, hard evaluation. Best practices: suitable losses, gradient penalty for stability, and Inception Score (IS) & FID metrics."}, {"id": 45, "deck": 2, "deck_name": "Introduction to Artificial Intelligence", "slide": "Slide 72–77", "topic": "Deep RL & Edge AI with IoT", "question": "What are the three core benefits of combining Edge AI with IoT devices, and what must be prioritized during deployment?", "options": ["Zero encryption cost, central logs, manual fixes; cheap sensors", "Higher efficiency, lower latency, less bandwidth; strong privacy", "Larger cloud disks, slow batching, high traffic; open networks", "No local sensors, cloud-only runs, fixed firmware; fast cabling"], "answer": 1, "explanation": "Slides 75–77 show Edge AI (local processing near data) + IoT enables real-time analysis with Improved efficiency, Reduced latency, and Better bandwidth use. Deployment must prioritize security and data privacy via robust encryption, regular software/firmware updates, and reliable performance monitoring (benefiting smart cities, autonomous vehicles, healthcare, industrial automation)."}, {"id": 46, "deck": 2, "deck_name": "Introduction to Artificial Intelligence", "slide": "Slide 39, 40 & 63", "topic": "Diagnosing Performance & Early Stopping", "question": "According to the model-diagnosis flowchart, if performance is poor but the model is NEITHER overfitting nor underfitting, what should you do?", "options": ["Switch directly from supervised learning to K-Means clusters", "Collect more data to give the learning algorithm better signal", "Deploy the model immediately and monitor production latency", "Apply stronger L1 penalties and prune remaining neural nodes"], "answer": 1, "explanation": "Slide 40's diagnostic flowchart specifies: Good performance -> Deploy; Poor + Overfitting -> Apply regularization (and Slide 63 adds early stopping & dropout); Poor + Underfitting -> Increase model complexity (Slide 39 also lists reducing overly strong regularization & training longer); Neither -> Collect more data."}, {"id": 47, "deck": 2, "deck_name": "Introduction to Artificial Intelligence", "slide": "Slide 72 & 76", "topic": "Deep RL & Edge AI Implementation Steps", "question": "Why does Deep Reinforcement Learning combine RL with deep learning, and what are the first two steps to implement Edge AI in IoT?", "options": ["Replaces policies with static tables; encrypt logs, skip testing", "Eliminates reward feedback loops; buy cloud GPUs, drop all sensors", "Decides from high-dim sensory inputs; define use case, pick devices", "Trains strictly on labeled CSVs; train ARIMA, compress databases"], "answer": 2, "explanation": "Slide 72 defines Deep RL as combining RL and deep learning so agents can decide from high-dimensional sensory inputs to maximize cumulative reward over time. Slide 76 lists the 6 Edge AI in IoT steps: 1 Define use case -> 2 Select edge devices -> 3 Develop/choose AI models -> 4 Integrate IoT sensors -> 5 Secure processing & communication -> 6 Deploy & monitor continuously."}, {"id": 48, "deck": 3, "deck_name": "Performance Metrics for Classifiers", "slide": "Slide 4", "topic": "Confusion Matrix Outcomes", "question": "In an intrusion detection system where 'Attack' is the positive class, what is a False Negative (FN) and why is it critical?", "options": ["Normal traffic triggering an alarm, wasting analysts' time", "A real attack triggering an alarm and blocked right on time", "A real attack with no alarm, the most dangerous error type", "Normal traffic with no alarm, left alone without disruption"], "answer": 2, "explanation": "Slide 4 defines the four outcomes: TP (attack + alarm = caught), FN (attack + no alarm = missed attack, the most dangerous error), FP (normal + alarm = false alarm, wastes analysts' time), and TN (normal + no alarm = correctly left alone)."}, {"id": 49, "deck": 3, "deck_name": "Performance Metrics for Classifiers", "slide": "Slide 4", "topic": "Meaning of Positive/Negative & True/False", "question": "In confusion matrix terminology (TP, FP, FN, TN), what do the words 'Positive' and 'True/False' respectively indicate?", "options": ["Positive is majority class; True/False means scaled columns", "Positive means a high score; True/False means labeled rows", "Positive means normal traffic; True/False means real records", "Positive is target class (attack); True/False is IDS right?"], "answer": 3, "explanation": "Slide 4 gives the simple mnemonic: 'Positive = the class we are looking for (attack). True / False = was the IDS right or wrong?'"}, {"id": 50, "deck": 3, "deck_name": "Performance Metrics for Classifiers", "slide": "Slide 5 & 6", "topic": "Accuracy Formula", "question": "An IDS tested on 1,000 connections yields TP = 80, FN = 20, FP = 45, and TN = 855. What is its Accuracy?", "options": ["64.0%, computed as true positives divided by all alarm counts", "95.0%, computed as true negatives divided by all normal flows", "93.5%, computed as (TP + TN) divided by all 1,000 connections", "80.0%, computed as true positives divided by all real attacks"], "answer": 2, "explanation": "Slide 6 computes Accuracy = (TP + TN) / Total = (80 + 855) / 1000 = 0.935 (93.5%), answering 'Of all predictions, how many were right?'"}, {"id": 51, "deck": 3, "deck_name": "Performance Metrics for Classifiers", "slide": "Slide 7 & 15", "topic": "The Accuracy Trap (Lazy IDS)", "question": "On 100 attacks and 900 normal flows, a 'lazy IDS' always predicts Normal (TP=0, FP=0, FN=100, TN=900). Which metrics make it look good?", "options": ["Precision (0/0) and Recall (0%) make the lazy IDS look strong", "MCC (0) and Cohen's Kappa (0) both make the lazy IDS look bad", "Recall (0%) and F1 score (0) both make the lazy IDS look good", "Accuracy (90%) and Specificity (100%) make it look acceptable"], "answer": 3, "explanation": "Slides 7 and 15 show the Accuracy Trap: a lazy IDS that catches ZERO attacks still scores 90% Accuracy and 100% Specificity! Meanwhile, Precision is undefined (0/0), and Recall (0%), F1 (0), MCC (0), and Kappa (0) expose it."}, {"id": 52, "deck": 3, "deck_name": "Performance Metrics for Classifiers", "slide": "Slide 8", "topic": "Precision", "question": "With TP = 80 and FP = 45 (125 total alarms), what is the IDS's Precision and what does its complement (36%) represent?", "options": ["Precision is 64%, meaning 36% of raised alerts are false ones", "Precision is 71%, meaning 29% of all flows were misclassified", "Precision is 95%, meaning 5% of normal flows caused an alert", "Precision is 80%, meaning 20% of real attacks went unnoticed"], "answer": 0, "explanation": "Slide 8 defines Precision = TP / (TP + FP) = 80 / (80 + 45) = 80 / 125 = 0.64 (64%), answering 'When the IDS raises an alarm, how often is it really an attack?' Thus 36% of alarms are false alarms."}, {"id": 53, "deck": 3, "deck_name": "Performance Metrics for Classifiers", "slide": "Slide 9", "topic": "Recall / Sensitivity / TPR / Detection Rate", "question": "Which set lists four equivalent names for the exact same formula TP / (TP + FN)?", "options": ["Accuracy, observed match, chance agreement, and alert trust", "Precision, specificity, false alarm rate, negative accuracy", "F1 score, harmonic mean, Kappa score, and balanced accuracy", "Recall, sensitivity, true positive rate, and detection rate"], "answer": 3, "explanation": "Slide 9 notes 'Same formula, many names: recall, sensitivity, true positive rate, detection rate' — all equal TP / (TP + FN) (80 / 100 = 80% in the lecture example)."}, {"id": 54, "deck": 3, "deck_name": "Performance Metrics for Classifiers", "slide": "Slide 10", "topic": "Specificity & False Positive Rate", "question": "Given TN = 855 and FP = 45 (900 normal flows), what are Specificity and its partner False Positive Rate (FPR)?", "options": ["Specificity is 64% (80/125) and FPR = 1 - precision = 36.0%", "Specificity is 95% (855/900) and FPR = 1 - specificity = 5%", "Specificity is 93.5% and FPR = total errors / total = 6.5%", "Specificity is 80% (80/100) and FPR = 1 - sensitivity = 20%"], "answer": 1, "explanation": "Slide 10 defines Specificity = TN / (TN + FP) = 855 / 900 = 0.95 (95% of normal traffic correctly left alone), and its partner False Positive Rate = 1 - specificity = 45 / 900 = 5%."}, {"id": 55, "deck": 3, "deck_name": "Performance Metrics for Classifiers", "slide": "Slide 11", "topic": "Precision vs Recall Trade-off", "question": "How does lowering the alarm threshold ('a sensitive IDS') affect Precision and Recall, and when is this preferred?", "options": ["Both Recall and Precision rise; best on every balanced dataset", "Both Recall and Precision drop; best for unsupervised clusters", "Precision rises, Recall drops; best when false alarms cost most", "Recall rises, Precision drops; best when missed attacks cost us"], "answer": 3, "explanation": "Slide 11 contrasts a sensitive IDS (low threshold: Recall ↑ fewer missed attacks, Precision ↓ more false alarms) with a strict IDS (high threshold: Precision ↑ fewer false alarms, Recall ↓ more missed attacks). Decide by cost—in a hospital or bank network, a missed attack costs far more than a false alarm."}, {"id": 56, "deck": 3, "deck_name": "Performance Metrics for Classifiers", "slide": "Slide 12", "topic": "F1 Score (Harmonic Mean)", "question": "Why does the F1 score use the harmonic mean of Precision and Recall instead of a regular arithmetic average?", "options": ["Because harmonic mean spans -1 to +1 like correlation metrics", "Because arithmetic averages require TN counts in the numerator", "Because arithmetic averages match Accuracy on imbalanced sets", "Because harmonic mean stays low if Precision or Recall is tiny"], "answer": 3, "explanation": "Slide 12 demonstrates: an IDS with P = 1.00 and R = 0.01 catches almost nothing. Its normal average is a misleading 0.505, whereas its F1 = 2*1*0.01 / 1.01 ≈ 0.02. F1 is high ONLY when both Precision and Recall are high."}, {"id": 57, "deck": 3, "deck_name": "Performance Metrics for Classifiers", "slide": "Slide 13", "topic": "Matthews Correlation Coefficient (MCC)", "question": "What are the defining properties of Matthews Correlation Coefficient (MCC) as a single evaluation score?", "options": ["It ignores true negatives and spans strictly from 0.0 to 1.0", "It compares observed accuracy against chance on Landis scale", "It equals the arithmetic average of sensitivity & specificity", "It uses all four cells and spans from -1 (wrong) to +1 (best)"], "answer": 3, "explanation": "Slide 13 gives MCC = (TP*TN - FP*FN) / sqrt((TP+FP)(TP+FN)(TN+FP)(TN+FN)). It uses all four confusion matrix cells and ranges from -1 (always wrong) through 0 (no better than random) to +1 (perfect). Our IDS scores ~0.68."}, {"id": 58, "deck": 3, "deck_name": "Performance Metrics for Classifiers", "slide": "Slide 14", "topic": "Cohen's Kappa & Landis-Koch Scale", "question": "How is Cohen's Kappa (κ) calculated, and how is our IDS's score of κ = 0.675 interpreted on the Landis & Koch (1977) scale?", "options": ["κ = (po + pe)/(1 + pe); 0.675 indicates Moderate agreement", "κ = (po - pe)/(1 - pe); 0.675 indicates Substantial agreement", "κ = (TP - FP)/(TN + FN); 0.675 indicates Fair agreement score", "κ = (1 - po)/(1 - pe); 0.675 indicates Almost perfect match"], "answer": 1, "explanation": "Slide 14 computes κ = (po - pe) / (1 - pe) = (0.935 - 0.80) / (1 - 0.80) = 0.675. On the Landis & Koch (1977) scale: <0 Poor, 0.00–0.20 Slight, 0.21–0.40 Fair, 0.41–0.60 Moderate, 0.61–0.80 Substantial, 0.81–1.00 Almost perfect."}, {"id": 59, "deck": 3, "deck_name": "Performance Metrics for Classifiers", "slide": "Slide 16", "topic": "Metric Selection Cheat Sheet", "question": "According to the 'Which metric, when?' cheat sheet, when should you choose Accuracy versus Cohen's Kappa?", "options": ["Accuracy when false alarms hurt; Kappa strictly for ROC plots", "Accuracy for balanced classes; Kappa for analysts/many classes", "Accuracy when attacks are rare; Kappa only for binary balances", "Accuracy for skewed streams; Kappa to tally raw alarm volumes"], "answer": 1, "explanation": "Slide 16 summarizes: Accuracy (classes are balanced), Precision (false alarms costly), Recall (missing attack costly), Specificity (paired with sensitivity, e.g., ROC), F1 (imbalanced data, one number), MCC (imbalanced data, very reliable single number from all 4 cells), Cohen's Kappa (comparing with analysts, or many classes)."}, {"id": 60, "deck": 3, "deck_name": "Performance Metrics for Classifiers", "slide": "Slide 17", "topic": "Scikit-learn Implementation Details", "question": "In scikit-learn with labels 0 (normal) and 1 (attack), what order does confusion_matrix(y_test, y_pred).ravel() return, and how do you get Specificity?", "options": ["Returns tn, fn, fp, tp; call matthews_corrcoef() with flag=0", "Returns fp, tp, tn, fn; read specificity via report summaries", "Returns tn, fp, fn, tp; compute tn/(tn+fp) (no built-in call)", "Returns tp, fn, fp, tn; call built-in specificity_score() now"], "answer": 2, "explanation": "Slide 17 points out three key scikit-learn facts: (1) with 0/1 labels, normal comes first so `.ravel()` returns `tn, fp, fn, tp`; (2) there is NO built-in specificity function—compute `tn / (tn + fp)` from the matrix; (3) `classification_report()` prints precision, recall, and F1 for each class."}, {"id": 61, "deck": 3, "deck_name": "Performance Metrics for Classifiers", "slide": "Slide 18", "topic": "Worked Metric Calculation", "question": "A new IDS produces TP = 45, FN = 5, FP = 15, and TN = 935. What are its Precision, Recall, Specificity, and F1 score?", "options": ["Precision 90.0%, Recall 75.0%, Specificity 95.0%, F1 = 0.710", "Precision 75.0%, Recall 90.0%, Specificity 98.4%, F1 = 0.818", "Precision 80.0%, Recall 95.0%, Specificity 93.5%, F1 = 0.869", "Precision 64.0%, Recall 80.0%, Specificity 98.0%, F1 = 0.750"], "answer": 1, "explanation": "From Slide 18's exercise: Precision = 45/(45+15) = 45/60 = 75.0%; Recall = 45/(45+5) = 45/50 = 90.0%; Specificity = 935/(935+15) = 935/950 ≈ 98.4%; F1 = 2 * 0.75 * 0.90 / (0.75 + 0.90) = 1.35 / 1.65 ≈ 0.818."}, {"id": 62, "deck": 4, "deck_name": "Support Vector Machines (SVM)", "slide": "Slide 3 & 4", "topic": "Classification Setup & Datasets", "question": "In the SVM cybersecurity classification setup, what are 'Features (x)' and 'Label (y)', and what real IDS datasets are cited?", "options": ["Features are random weights, label is margin; Titanic, Iris set", "Features are predicted outputs, label is rate; MNIST, ImageNet", "Features are measured inputs, label is class; NSL-KDD, CICIDS2017", "Features are support vectors, label is radius; Word2Vec, GloVe"], "answer": 2, "explanation": "Slides 3–4 define Features (x) as what we measure about each connection (e.g., connections/sec, ports contacted), Label (y) as the answer to predict (Normal or Attack), and cite real cybersecurity datasets NSL-KDD and CICIDS2017."}, {"id": 63, "deck": 4, "deck_name": "Support Vector Machines (SVM)", "slide": "Slide 6 & 7", "topic": "Maximum-Margin Classifier", "question": "Among many straight lines that correctly separate Normal and Attack training points, which boundary does an SVM choose?", "options": ["The line passing horizontally through the median port value only", "The line passing closest to the largest cluster of benign flows", "The line creating the widest empty street (margin) of separation", "The line minimizing the average distance to all training points"], "answer": 2, "explanation": "Slides 6–7 explain why SVM is called a maximum-margin classifier: it chooses the decision boundary with the widest empty 'street' (margin) between the two classes, staying as far as possible from both groups for safer decisions on new traffic."}, {"id": 64, "deck": 4, "deck_name": "Support Vector Machines (SVM)", "slide": "Slide 8", "topic": "Hyperplane, Margin & Support Vectors", "question": "What geometric shape is the SVM decision boundary when a dataset has 2 features, 3 features, or more than 3 features?", "options": ["A vector for 2 features, a ridge for 3, and a matrix beyond 3", "A curve for 2 features, a cube for 3, and a cluster beyond 3", "A line for 2 features, a flat plane for 3, hyperplane beyond 3", "A point for 2 features, a circle for 3, and a tree beyond three"], "answer": 2, "explanation": "Slide 8 defines the three key terms: Hyperplane (decision boundary: a line with 2 features, a flat plane with 3, and a hyperplane with more), Margin (width of the street), and Support vectors (the closest points touching the street edges)."}, {"id": 65, "deck": 4, "deck_name": "Support Vector Machines (SVM)", "slide": "Slide 9 & 23", "topic": "Role of Support Vectors", "question": "Why are support vectors so important in an SVM, and what happens if you move or delete a non-support-vector training point?", "options": ["Every single training point shifts the boundary equally on edit", "Moving a support vector leaves streets fixed while others shift", "Support vectors are noisy outliers that must be deleted earlier", "Only support vectors set borders; moving others changes nothing"], "answer": 3, "explanation": "Slides 9 and 23 emphasize: 'Only the support vectors decide the boundary. Move or delete any other point, and nothing changes. Move a support vector, and the street moves with it.'"}, {"id": 66, "deck": 4, "deck_name": "Support Vector Machines (SVM)", "slide": "Slide 10–13", "topic": "SVM Decision Function & Margin Width", "question": "In a linear SVM with score = w·x + b, how are predictions made, what scores do support vectors get, and what is the street width?", "options": ["Score > 1 Attack, < 1 Normal; support vectors 0; width ||w||/2", "Score > 0 Attack, < 0 Normal; support vectors ±1; width 2/||w||", "Score < 0 Attack, > 0 Normal; support vectors ±b; width b/||w||", "Score = 0 Attack, != 0 Normal; support vectors ±w; width 2*||w||"], "answer": 1, "explanation": "Slides 10, 12, and 13 show: score = w1*x1 + w2*x2 + b (score > 0 -> Attack, score < 0 -> Normal); support vectors sit exactly on the street edges where score = -1 and +1; w is perpendicular to the street; and street width = 2 / ||w||."}, {"id": 67, "deck": 4, "deck_name": "Support Vector Machines (SVM)", "slide": "Slide 14 & 15", "topic": "Worked Linear SVM Classification", "question": "Using the trained SVM score = 31*x1 + 117*x2 - 7800 (where x1 = conn/s, x2 = ports), how is a new connection (x1=30, x2=80) classified?", "options": ["Score = -2810, so the connection is classified as Normal traffic", "Score = +7325, so the connection sits directly on the street edge", "Score = +2490, so the connection is classified as Attack traffic", "Score = -6829, so the connection is classified as Normal traffic"], "answer": 2, "explanation": "Slide 15 computes C2(30, 80): 31*30 + 117*80 - 7800 = 930 + 9360 - 7800 = +2490 > 0 -> Attack! (Whereas C1(20,3) = -6829 -> Normal and C3(10,40) = -2810 -> Normal). Notice ports (weight 117) dominates conn/s (weight 31)."}, {"id": 68, "deck": 4, "deck_name": "Support Vector Machines (SVM)", "slide": "Slide 16", "topic": "Hard Margin vs Soft Margin & C", "question": "How do 'Small C' and 'Large C' behave in a soft-margin SVM?", "options": ["Small C: more errors, wider street, underfit; Large C: overfits", "Small C: zero errors like hard margin; Large C: permits overlap", "Small C: picks RBF kernel directly; Large C: forces linear cuts", "Small C: fewer errors, narrow street, overfit; Large C: wide gap"], "answer": 0, "explanation": "Slide 16 contrasts Hard margin (no mistakes) with Soft margin controlled by C: Small C allows more mistakes, gives a wider street, and risks underfitting; Large C allows fewer mistakes, gives a narrower street, and risks overfitting. Compare values of C with cross-validation."}, {"id": 69, "deck": 4, "deck_name": "Support Vector Machines (SVM)", "slide": "Slide 23", "topic": "Tuning C When Overfitting", "question": "Your SVM achieves perfect accuracy on training data but misses many attacks on test data. How should you adjust hyperparameter C?", "options": ["Decrease C to allow a wider margin and reduce training overfit", "Increase C so the street narrows tighter around training points", "Switch to a hard-margin SVM so zero training errors are allowed", "Remove feature scaling so larger columns control margin widths"], "answer": 0, "explanation": "Slide 23 ('Check your understanding' #2): Perfect on training but poor on test is classic overfitting—caused by C being too large (too strict / narrow street). Decreasing C widens the street, allows a few training mistakes, and improves generalization."}, {"id": 70, "deck": 4, "deck_name": "Support Vector Machines (SVM)", "slide": "Slide 17 & 18", "topic": "The Kernel Trick", "question": "How does the 'kernel trick' allow an SVM to separate non-linear data (such as normal medium packets between tiny and huge attack packets)?", "options": ["It acts as if mapped to higher dimensions without computing it", "It deletes overlapping attack points until a straight line fits", "It trains thousands of shallow decision trees averaging votes", "It replaces every numeric feature with one-hot category flags"], "answer": 0, "explanation": "Slides 17–18 illustrate mapping packet size to size^2 so a straight line separates middle normal traffic from extreme attacks, and explain that a kernel lets SVM draw curved boundaries 'as if the data were moved to a higher dimension, without computing that space directly.'"}, {"id": 71, "deck": 4, "deck_name": "Support Vector Machines (SVM)", "slide": "Slide 18 & 23", "topic": "Choosing Linear, Polynomial, or RBF Kernel", "question": "When normal traffic sits in the middle and attacks surround it, which kernel is best—and when is the Linear kernel preferred instead?", "options": ["Use Linear for curved borders; use Polynomial when you are lost", "Use Polynomial as default islands; use Linear when terms mix up", "Use RBF for flexible islands; use Linear with many input fields", "Use Linear for surrounded islands; use RBF on sparse text words"], "answer": 2, "explanation": "Slides 18 and 23 match kernels to shapes & use cases: Linear (straight line; best with many features like email words for spam filtering), Polynomial (smooth curves; feature interactions like ports × connection rate), and RBF/Gaussian (flexible 'islands', ideal for surrounded normal traffic and a good default)."}, {"id": 72, "deck": 4, "deck_name": "Support Vector Machines (SVM)", "slide": "Slide 19", "topic": "SVM in Cybersecurity & One-Class SVM", "question": "How does One-Class SVM work in cybersecurity anomaly detection compared to standard binary SVM classifiers?", "options": ["It predicts continuous packet durations via polynomial curves", "It classifies emails strictly by link count without any scaling", "It learns only normal behavior and flags unusual or new attacks", "It needs equal counts of labeled malware and normal flows first"], "answer": 2, "explanation": "Slide 19 lists four cybersecurity uses of SVM: Intrusion detection (e.g., NSL-KDD), Spam & phishing (words/links), Malware detection (API calls, file size), and Anomaly detection—where One-Class SVM learns ONLY 'normal' behavior and flags anything unusual, even novel attacks."}, {"id": 73, "deck": 4, "deck_name": "Support Vector Machines (SVM)", "slide": "Slide 20", "topic": "Why Feature Scaling Is Vital for SVM", "question": "Why is scaling features into the same range labeled 'Vital for SVM!' when building an intrusion detector?", "options": ["Because scaling turns categorical protocols into binary arrays", "Because huge-scale fields like bytes sent dominate the street", "Because scikit-learn SVC crashes whenever any input passes 100", "Because scaling automatically tunes the optimal constant for C"], "answer": 1, "explanation": "Slide 20 explains: 'Bytes sent' can be in the millions while 'failed logins' is 0–5. Without scaling, the huge-range feature controls the street (margin/distances). The 6 steps are Collect -> Clean -> Scale -> Split -> Train -> Evaluate."}, {"id": 74, "deck": 4, "deck_name": "Support Vector Machines (SVM)", "slide": "Slide 21", "topic": "Scikit-learn SVM Code Workflow", "question": "In the scikit-learn SVM code example, how must StandardScaler be applied to X_train and X_test?", "options": ["Call fit_transform on X_train and transform only on X_test next", "Call fit_transform on full X before splitting for global ranges", "Call transform on X_train first and fit_transform on X_test now", "Call fit_transform separately on X_train and X_test for scaling"], "answer": 0, "explanation": "Slide 21 shows: split first with `train_test_split`, then `X_train = scaler.fit_transform(X_train)` and `X_test = scaler.transform(X_test)` ('same scaling!' — fit on training data only, then reuse on test data), followed by `SVC(kernel='rbf', C=1.0)`."}, {"id": 75, "deck": 4, "deck_name": "Support Vector Machines (SVM)", "slide": "Slide 22", "topic": "SVM Strengths & Weaknesses", "question": "Which statement accurately lists two real weaknesses of Support Vector Machines from the lecture's honest review?", "options": ["Always overfits regardless of C and needs no parameter tuning", "Slow on millions of rows and gives no direct probability score", "Fails with many features and performs poorly on medium datasets", "Cannot draw curved borders and completely ignores feature scale"], "answer": 1, "explanation": "Slide 22 lists Strengths (many features like phishing words, small/medium datasets, non-linear kernels, wide margin generalization) and Weaknesses: slow to train on millions of connections, needs feature scaling & careful tuning of C/kernel, hard to explain RBF decisions to analysts, and no direct probability score without an extra step."}, {"id": 76, "deck": 4, "deck_name": "Support Vector Machines (SVM)", "slide": "Slide 11 & 12", "topic": "Finding Support Vectors & Weight Vector w", "question": "In the 6-point worked SVM derivation, how are the support vectors N3(4,3) and A6(35,120) identified, and which direction does weight vector w point?", "options": ["Farthest pair across classes; w runs parallel to the street line", "Random pair chosen initially; w points vertically along x2 axis", "Average point of each class; w points horizontally along x1 axis", "Closest pair across classes; w is perpendicular from N3 to A6"], "answer": 3, "explanation": "Slides 11–12 show finding the closest normal point to attack A6(35,120) via smallest squared distance (N3 gives 31^2 + 117^2 = 14,650, smallest), yielding support vectors N3(4,3) and A6(35,120). Weight vector w = k*(35-4, 120-3) = k*(31, 117) points from N3 to A6, perpendicular to the street."}, {"id": 77, "deck": 5, "deck_name": "Text Representation: Bag of Words & TF-IDF", "slide": "Slide 4 & 5", "topic": "Why Text Needs Numbers & NLP Pipeline", "question": "Why do ML models need feature extraction on text, and where does Feature Extraction sit in the 7-step NLP pipeline?", "options": ["Models need sorted stop-word lists; step 1 before token split", "Models need variable-length strings; step 2 before clean step", "Models need raw paragraph grammar; step 6 right after scoring", "Models need fixed-length numeric vectors; step 4 before train"], "answer": 3, "explanation": "Slides 4–5 explain that models like Naive Bayes, SVM, and Random Forest require fixed-length numeric vectors, whereas text has variable length and thousands of words. The 7-step NLP pipeline is: 1 Input Text -> 2 Tokenization -> 3 Preprocessing -> 4 Feature Extraction -> 5 Model Training -> 6 Prediction -> 7 Output Result."}, {"id": 78, "deck": 5, "deck_name": "Text Representation: Bag of Words & TF-IDF", "slide": "Slide 6", "topic": "Text Preprocessing Steps", "question": "Which text preprocessing step reduces 'failed', 'failing', and 'fails' to their common root form 'fail'?", "options": ["Stemming or lemmatization reducing word variants to root forms", "Lowercasing all capital letters across the document collection", "Stop-word removal dropping frequent words like 'the' and 'is'", "Tokenization splitting raw text into individual word elements"], "answer": 0, "explanation": "Slide 6 lists the 4 text preprocessing steps: 1 Lowercasing ('Login'/'LOGIN' -> 'login'), 2 Tokenization ('login failed' -> [login, failed]), 3 Stop-word removal ('the, is, a, of'), and 4 Stemming / Lemmatization ('failed, failing, fails' -> 'fail')."}, {"id": 79, "deck": 5, "deck_name": "Text Representation: Bag of Words & TF-IDF", "slide": "Slide 8 & 16", "topic": "Bag of Words Core Concept", "question": "Why is Bag of Words called a 'bag', and how does it represent 'admin blocked user' versus 'user blocked admin'?", "options": ["It ignores word order and gives both the exact same vector", "It stores dense semantic vectors and merges synonym columns", "It keeps full sentence grammar and gives both unique vectors", "It deletes repeated words and outputs one scalar text length"], "answer": 0, "explanation": "Slides 8 and 16 explain that BoW treats words like items thrown into a bag—we know what is inside and how many, NOT the order. Therefore 'admin blocked user' and 'user blocked admin' produce the exact same BoW vector."}, {"id": 80, "deck": 5, "deck_name": "Text Representation: Bag of Words & TF-IDF", "slide": "Slide 9–11", "topic": "Document-Term Matrix", "question": "In a Bag of Words Document-Term Matrix, what do the rows and columns represent, and what is D3's Count BoW vector for 'Login failed, login failed again'?", "options": ["Rows are words, cols are docs; D3 is [1, 1, 2, 2, 0, 0] total", "Rows are vocab, cols are counts; D3 is [2, 2, 1, 0, 0, 0] now", "Rows are docs, cols are vocab; D3 is [0, 1, 2, 2, 0, 0] total", "Rows are docs, cols are pairs; D3 is [0, 1, 1, 1, 0, 0] total"], "answer": 2, "explanation": "Slides 9–11 define the Document-Term Matrix: rows = documents, columns = vocabulary words (alphabetical: admin, again, failed, login, succeeded, user). In D3 ('Login failed, login failed again'), 'again'=1, 'failed'=2, 'login'=2, giving [0, 1, 2, 2, 0, 0]."}, {"id": 81, "deck": 5, "deck_name": "Text Representation: Bag of Words & TF-IDF", "slide": "Slide 12", "topic": "Count BoW vs Binary BoW", "question": "When is Binary Bag of Words (`CountVectorizer(binary=True)`) preferred over Count Bag of Words?", "options": ["For short texts where presence matters like keywords in URLs", "When you need L2-normalized smoothed inverse doc frequencies", "When word repetition carries meaning like many failed logins", "When you must preserve exact grammar across long paragraphs"], "answer": 0, "explanation": "Slide 12 contrasts Count BoW (number of occurrences; D3 -> [0,1,2,2,0,0]; good when repetition matters) with Binary BoW (1 if present else 0; D3 -> [0,1,1,1,0,0]; good for short texts like keywords in a URL). Implemented with `CountVectorizer(binary=True)`."}, {"id": 82, "deck": 5, "deck_name": "Text Representation: Bag of Words & TF-IDF", "slide": "Slide 13", "topic": "N-grams", "question": "How do N-grams (such as `ngram_range=(1, 2)`) help distinguish 'This link is safe' from 'This link is not safe', and what is the trade-off?", "options": ["Unigram 'safe' catches negation, and vocab shrinks in half", "Bigram 'not safe' keeps local order, but vocab grows quickly", "Trigram 'this link' drops stop words, and vectors turn dense", "Bigram 'link is' learns synonyms, and training runs 2x fast"], "answer": 1, "explanation": "Slide 13 explains Unigrams (n=1), Bigrams (n=2: 'not safe'), and Trigrams (n=3: 'click here now'). Combining unigrams and bigrams (`ngram_range=(1, 2)`) captures local order like 'not safe', with the trade-off that the vocabulary grows quickly."}, {"id": 83, "deck": 5, "deck_name": "Text Representation: Bag of Words & TF-IDF", "slide": "Slide 14–16", "topic": "CountVectorizer, Sparsity & OOV Words", "question": "In Bag of Words, why are vectors sparse, what does `max_features=1000` do, and what happens to a new unseen (out-of-vocabulary) word?", "options": ["Most words fill every doc; drops top 1000; OOV causes a crash", "Every word maps to 1000 dims; keeps rarest; OOV gets weight 1", "Stop words fill arrays with 1s; caps length; OOV edits vocab", "Each doc uses few vocab words; keeps top 1000; OOV is ignored"], "answer": 3, "explanation": "Slides 14–16 explain: BoW vectors are sparse (mostly zeros) because each document uses only a tiny fraction of the vocabulary; `max_features=1000` keeps the 1,000 most frequent words; and any new out-of-vocabulary (OOV) word is ignored when transforming new documents."}, {"id": 84, "deck": 5, "deck_name": "Text Representation: Bag of Words & TF-IDF", "slide": "Slide 18 & 19", "topic": "Term Frequency (TF)", "question": "In TF-IDF, why is Term Frequency defined as (times word t appears in d) ÷ (total words in d), and what is TF('login', D3) for 5-word D3?", "options": ["Dividing boosts long documents; TF('login', D3) = 2/3 = 0.67", "Dividing takes log frequencies; TF('login', D3) = 1/5 = 0.20", "Dividing removes rare keywords; TF('login', D3) = 5/2 = 2.50", "Dividing normalizes doc lengths; TF('login', D3) = 2/5 = 0.40"], "answer": 3, "explanation": "Slide 19 explains TF(t, d) = (count of t in d) / (total words in d). Dividing by document length makes documents of different sizes comparable. In D3 ('login failed login failed again', 5 words), 'login' appears twice -> TF = 2 / 5 = 0.4."}, {"id": 85, "deck": 5, "deck_name": "Text Representation: Bag of Words & TF-IDF", "slide": "Slide 20 & 25", "topic": "Inverse Document Frequency (IDF)", "question": "Using the basic formula IDF(t) = log10(N / df(t)), why is a logarithm used and what is IDF when a word appears in EVERY document?", "options": ["Log prevents negative TF counts; IDF = log(0) = syntax error", "Log forces dense vector outputs; IDF = log(N/1) = 0.477 only", "Log softens huge weights on rare words; IDF = log(1) = 0.000", "Log boosts rare words exponentially; IDF = log(N) = 1.000"], "answer": 2, "explanation": "Slides 20 and 25 show IDF(t) = log(N / df(t)). Using a log softens the effect so a very rare word does not receive an excessively huge weight. If a word appears in every document (df = N, like 'login' in 3 of 3 messages), IDF = log(3/3) = log(1) = 0."}, {"id": 86, "deck": 5, "deck_name": "Text Representation: Bag of Words & TF-IDF", "slide": "Slide 21 & 22", "topic": "TF-IDF Interpretation & Worked Calculation", "question": "In the 3-document worked example (IDF('failed') = 0.176, IDF('again') = 0.477, IDF('login') = 0), what are D3's TF-IDF scores for 'again', 'failed', and 'login'?", "options": ["again = 0.159, failed = 0.176, and login = 0.400 in the row", "again = 0.095, failed = 0.070, and login = 0.000 in the row", "again = 0.070, failed = 0.095, and login = 0.159 in the row", "again = 0.477, failed = 0.352, and login = 0.000 in the row"], "answer": 1, "explanation": "Slide 22 computes D3 (5 words: 'login failed login failed again'): again = (1/5)*0.477 = 0.095; failed = (2/5)*0.176 = 0.070; login = (2/5)*0 = 0. High TF-IDF = frequent in this doc & rare elsewhere; weight 0 = absent or in every doc."}, {"id": 87, "deck": 5, "deck_name": "Text Representation: Bag of Words & TF-IDF", "slide": "Slide 23", "topic": "Scikit-learn TfidfVectorizer Differences", "question": "Why does scikit-learn's `TfidfVectorizer` output non-zero weights even for 'login' (which appears in every document) and different numbers than the basic formula?", "options": ["It converts all vectors into dense Word2Vec embeddings first", "It drops IDF entirely and outputs raw binary word indicators", "It uses smoothed IDF ln((1+N)/(1+df))+1 and L2 row scaling", "It uses base-2 logs and divides every column by vocab length"], "answer": 2, "explanation": "Slide 23 explains why scikit-learn's numbers differ: (1) it uses smoothed IDF = `ln((1 + N) / (1 + df)) + 1`, so no word gets exact 0; and (2) each document row is scaled to length 1 (L2 norm). The ranking of distinctive words stays the same."}, {"id": 88, "deck": 5, "deck_name": "Text Representation: Bag of Words & TF-IDF", "slide": "Slide 24 & 25", "topic": "BoW vs TF-IDF Comparison", "question": "What limitation do BOTH Bag of Words and TF-IDF still share?", "options": ["Both demand 3-word trigrams and cannot process short URLs", "Both fail completely with Naive Bayes or linear SVM models", "Both ignore order, make sparse vectors, and miss semantics", "Both give common words top weight and require GPUs to run"], "answer": 2, "explanation": "Slides 24–25 state that while TF-IDF pushes common words toward 0 and boosts rare informative words, BOTH BoW and TF-IDF still ignore word order, produce large sparse vectors, and do NOT understand semantic meaning ('attack' and 'intrusion' stay separate columns)."}, {"id": 89, "deck": 5, "deck_name": "Text Representation: Bag of Words & TF-IDF", "slide": "Slide 27", "topic": "Phishing Email Detection Pipeline", "question": "Why does `make_pipeline(TfidfVectorizer(), MultinomialNB())` work well for phishing email detection?", "options": ["TF-IDF maps 'verify' and 'confirm' into identical coordinates", "Words like 'verify', 'urgent', 'password' score high in phish", "MultinomialNB reads raw email strings without numeric vectors", "Common words like 'the' and 'and' boost email class margins"], "answer": 1, "explanation": "Slide 27 illustrates the 5-step phishing pipeline (Labeled emails -> Preprocess -> TF-IDF vectors -> Classifier NB/SVM -> Phishing or legitimate) and notes words like 'verify', 'urgent', 'password' score high in phishing emails while being rare in normal mail. Other uses: search ranking, keyword extraction, malicious URL & command-log detection."}, {"id": 90, "deck": 5, "deck_name": "Text Representation: Bag of Words & TF-IDF", "slide": "Slide 28", "topic": "Beyond BoW & TF-IDF", "question": "In the progression beyond Bag of Words and TF-IDF, what do Word2Vec/GloVe and BERT/GPT add, and why is TF-IDF still useful today?", "options": ["Binary flags capture grammar; TF-IDF needs far more GPU RAM", "Sparse counts replace embeddings; TF-IDF is obsolete in cyber", "Dense vectors capture meaning/context; TF-IDF stays baseline", "Stop-word lists learn synonyms; TF-IDF fails linear models"], "answer": 2, "explanation": "Slide 28 traces the 4 stages: 1 BoW (counts) -> 2 TF-IDF (weighted counts) -> 3 Word embeddings (Word2Vec, GloVe) -> 4 Transformers (BERT, GPT). Moving right produces dense vectors capturing meaning/context ('attack' and 'intrusion' end up close), while TF-IDF + linear model remains a fast, strong, easy-to-explain baseline."}, {"id": 91, "deck": 6, "deck_name": "Data Attributes & Missing Data", "slide": "Slide 3 & 5", "topic": "Objects, Attributes, Feature Vectors & 5 Decisions", "question": "In a dataset table, what correspond to 'data objects', 'attributes', and a 'feature vector', and what do attribute types decide?", "options": ["Tables=objects, files=attributes, cell=vector; guides RAM", "Labels=objects, splits=attributes, fold=vector; guides disk", "Rows=objects, cols=attributes, row=vector; guides 5 choices", "Cols=objects, rows=attributes, col=vector; guides only plots"], "answer": 2, "explanation": "Slide 3: rows = data objects (entities like customer, patient, connection), columns = attributes (features/fields/variables), one row = one feature vector. Slide 5: attribute type decides 5 things—Statistics, Distance measure, Encoding, Visualization, and Quality checks."}, {"id": 92, "deck": 6, "deck_name": "Data Attributes & Missing Data", "slide": "Slide 6 & 13", "topic": "Two Independent Lenses (Scale vs Cardinality)", "question": "What are the two independent lenses for classifying data attributes, and how do Discrete and Continuous attributes differ?", "options": ["Format vs data source; discrete is text, continuous is flags", "Label level vs code; discrete is ordered, continuous nominal", "Missingness vs skew; discrete has gaps, continuous has no 0", "Scale vs cardinality; discrete is countable, continuous real"], "answer": 3, "explanation": "Slides 6 and 13 present Lens 1 (Measurement scale: Nominal, Binary, Ordinal, Interval, Ratio) and Lens 2 (Cardinality: Discrete = finite/countable set like categories and integer counts e.g. 0,1,2 failed logins; Continuous = real-valued, infinitely divisible like duration, CPU load %, height in cm)."}, {"id": 93, "deck": 6, "deck_name": "Data Attributes & Missing Data", "slide": "Slide 7 & 14", "topic": "Nominal Attributes", "question": "Which properties, centrality statistic, and distance measure correctly match Nominal attributes (e.g., protocol_type, blood type)?", "options": ["True zero with ratios; geometric mean valid; Cosine distance", "Meaningful rank order; mode and median valid; Spearman rank", "Order and equal units; median and mean valid; Euclidean used", "Labels only with =/!=; mode is sole stat; Hamming distance"], "answer": 3, "explanation": "Slides 7 and 14 show Nominal attributes are category names with no order and no arithmetic—only equality (`=`, `!=`). Valid centrality statistic: mode only; ML encoding: one-hot/label; Distance: Hamming / matching."}, {"id": 94, "deck": 6, "deck_name": "Data Attributes & Missing Data", "slide": "Slide 8", "topic": "Symmetric vs Asymmetric Binary Attributes", "question": "How do Symmetric and Asymmetric binary attributes differ, and which class do NSL-KDD features like `root_shell` and `su_attempted` belong to?", "options": ["Asymmetric allows three states; NSL-KDD flags are continuous", "Asymmetric states share weight; NSL-KDD flags are symmetric", "Symmetric states share weight; NSL-KDD flags are asymmetric", "Symmetric codes rare attacks as 1; NSL-KDD flags are interval"], "answer": 2, "explanation": "Slide 8 distinguishes Symmetric binary (both outcomes equally important, e.g., gender) from Asymmetric binary (rarer, more significant outcome coded as 1, e.g., HIV positive=1, `root_shell=1`). NSL-KDD asymmetric binary features: `land`, `logged_in`, `root_shell`, `su_attempted`, `is_hot_login`, `is_guest_login`."}, {"id": 95, "deck": 6, "deck_name": "Data Attributes & Missing Data", "slide": "Slide 9, 14 & 15", "topic": "Ordinal Attributes", "question": "Alert severity (low, medium, high, critical) and 1–5 star movie ratings are Ordinal attributes. Which operations and statistics are valid?", "options": ["Only equality tests apply; mode is the sole valid statistic", "Equal gaps, arbitrary zero; mean and std dev are exact stats", "True zero with valid ratios; geometric mean always applies", "Meaningful order, unknown gaps; mode and median are valid"], "answer": 3, "explanation": "Slides 9, 14, and 15 explain Ordinal attributes have meaningful order, but unknown spacing between neighbors (e.g., alert severity, CVSS risk band, tumor stage I–IV, 1–5 star ratings). Mode and median are valid (mean is risky unless equal spacing is assumed); distance is rank-based (Spearman)."}, {"id": 96, "deck": 6, "deck_name": "Data Attributes & Missing Data", "slide": "Slide 10–12", "topic": "Interval vs Ratio & The Zero Test", "question": "Using 'The Zero Test', why are Temperature in °C, Calendar year, dBm, and z-scores Interval-scaled while Kelvin and src_bytes are Ratio-scaled?", "options": ["Interval has arbitrary zero (no ratios); Ratio has true zero", "Interval allows geometric mean; Ratio allows only + and mode", "Interval forbids negative values; Ratio allows negative bytes", "Interval has true zero (ratios valid); Ratio has arbitrary 0"], "answer": 0, "explanation": "Slides 10–12 ('The Zero Test: Does zero mean none?'): Yes -> Ratio (0 K = absolute zero, 0 bytes = nothing sent; all stats incl. geometric mean & CV valid); No -> Interval (0 °C, Year 0, dBm, z-score 0 are reference points; differences valid, ratios NOT valid, values can be negative)."}, {"id": 97, "deck": 6, "deck_name": "Data Attributes & Missing Data", "slide": "Slide 17 & 18", "topic": "Missing Data Impact & Sentinel Values", "question": "Why are placeholder sentinel numbers such as -999 in a temperature column especially dangerous if left undetected?", "options": ["Because sentinel integers disable mean and median functions", "Because an ML model treats -999 as a real temperature value", "Because -999 converts the entire numeric column into strings", "Because pandas automatically drops rows with negative numbers"], "answer": 1, "explanation": "Slide 18 warns: 'Watch for sentinels: to a model, -999 looks like a real temperature.' Missing values appear as blank cells, placeholders (NA, NaN, NULL, or -999), or codes/flags ('MISSING', 'UNKNOWN'). Slide 29 shows fixing sentinels via `df.replace(-999, np.nan)`."}, {"id": 98, "deck": 6, "deck_name": "Data Attributes & Missing Data", "slide": "Slide 19", "topic": "Six Causes of Missing Data", "question": "Which list names four of the six causes of missing values discussed in the lecture?", "options": ["Overfitting, underfitting, penalty weights, and class tuning", "Feature scaling, one-hot coding, cross-val, and data splits", "Technical failures, human error, privacy, and merging sources", "Mode collapse, vanishing gradients, norms, and early stopping"], "answer": 2, "explanation": "Slide 19 lists the 6 causes of missing data: Technical failures (sensor/power outage), Human error, Privacy (confidentiality), Merging sources (unaligned schemas/API limits), Not applicable (e.g., pregnancy status for males), and Sampling bias."}, {"id": 99, "deck": 6, "deck_name": "Data Attributes & Missing Data", "slide": "Slide 20", "topic": "MCAR, MAR, and MNAR", "question": "In a survey, people with high incomes are less likely to report their income, whereas younger people skip a question explained by their age. Which mechanisms are these?", "options": ["High-income skip is MNAR; age-related skip is MAR mechanism", "Both skip patterns are MCAR since deletion remains unbiased", "High-income skip is MCAR; age-related skip is MNAR mechanism", "High-income skip is MAR; age-related skip is MCAR mechanism"], "answer": 0, "explanation": "Slide 20 defines the 3 mechanisms: MCAR (unrelated to any variable, e.g., random technical failure—deletion unbiased), MAR (explained by OTHER observed variables, e.g., age explains skipping—impute via related variables), and MNAR (depends on the missing value itself, e.g., high income hides income—hardest, simple fills stay biased; flag & model the cause)."}, {"id": 100, "deck": 6, "deck_name": "Data Attributes & Missing Data", "slide": "Slide 21 & 22", "topic": "Deletion (`df.dropna()`) Trade-offs", "question": "When is row deletion (`df.dropna()`) appropriate for handling missing values, and what are its two main disadvantages?", "options": ["Use when few rows are MCAR; shrinks size and risks bias else", "Use when columns are skewed; keeps full statistical power", "Use when many rows are MNAR; raises variance and fakes data", "Use on every time-series log; preserves all temporal trends"], "answer": 0, "explanation": "Slide 22 states deletion (`df.dropna()`) is simple/efficient and leaves only clean observed data, but reduces sample size and introduces bias if data is NOT MCAR. Use it only when a small share of rows is affected AND data is MCAR."}, {"id": 101, "deck": 6, "deck_name": "Data Attributes & Missing Data", "slide": "Slide 23", "topic": "Mean, Median & Mode Imputation", "question": "For `src_bytes = [12, 15, NaN, 90, 13]`, why is Median (14) chosen over Mean (32.5), and what drawback do all simple central fills share?", "options": ["Mode resists 90; simple fills drop rows and bias MCAR tables", "Median resists 90; simple fills ignore links, shrink variance", "Mean resists 90; simple fills grow variance and keep links", "Median ignores skew; simple fills keep exact full covariance"], "answer": 1, "explanation": "Slide 23 gives the worked example `[12, 15, NaN, 90, 13]`: mean = 130/4 = 32.5 (pulled by outlier 90), median = (13+15)/2 = 14 (robust). Use Mode for nominal/binary, Median/Mode for ordinal, Mean for symmetric numeric, Median for skewed/outlier numeric. Drawbacks: ignores variable relationships, assumes missing ≈ center, shrinks variance."}, {"id": 102, "deck": 6, "deck_name": "Data Attributes & Missing Data", "slide": "Slide 24", "topic": "Forward Fill vs Backward Fill", "question": "In a temperature series `t1=20, t2=21, t3=NaN, t4=NaN, t5=24, t6=25`, what values do `ffill()` and `bfill()` place in (t3, t4), and what is their main limit?", "options": ["ffill gives (22, 23) and bfill gives (23, 22); uses SciPy", "ffill gives (20, 21) and bfill gives (24, 25); drops rows", "ffill gives (24, 24) and bfill gives (21, 21); weak on logs", "ffill gives (21, 21) and bfill gives (24, 24); weak on gaps"], "answer": 3, "explanation": "Slide 24 demonstrates Forward fill (last valid observation: t3=21, t4=21) and Backward fill (next valid observation: t3=24, t4=24) for naturally ordered data (time series, sensor streams, logs). Limitation: assumes nearby values are similar and performs poorly across large gaps."}, {"id": 103, "deck": 6, "deck_name": "Data Attributes & Missing Data", "slide": "Slide 25 & 26", "topic": "Linear, Time-based & Nearest Interpolation", "question": "Which interpolation method should you choose for irregularly spaced sensor logs with uneven timestamps versus step-like integer counts?", "options": ["Spline interpolation for uneven times; Mean fill for steps", "Time-based interpolation for uneven times; Nearest for steps", "Nearest interpolation for uneven times; Linear for raw steps", "Linear interpolation for uneven times; Polynomial for steps"], "answer": 1, "explanation": "Slide 26 compares all 6 interpolation methods: Linear (evenly spaced steady trends; gives 22, 23 for t3, t4), Time-based (weighted by real timestamps; best for irregular logs/sensors), Nearest (copies closest observed point; keeps real discrete values for step-like/integer counts)."}, {"id": 104, "deck": 6, "deck_name": "Data Attributes & Missing Data", "slide": "Slide 26", "topic": "Polynomial, Spline & PCHIP/Akima Interpolation", "question": "How does PCHIP / Akima interpolation improve on standard Polynomial or Spline interpolation for data with plateaus or sudden changes?", "options": ["It is shape-preserving cubic staying smooth without overshoot", "It copies the nearest discrete integer without curving trends", "It fits one global curve that maximizes peaks and wild swings", "It fills missing intervals with column medians avoiding curves"], "answer": 0, "explanation": "Slide 26 contrasts Polynomial (order 2–3 curve capturing curvature/peaks), Spline (piecewise cubic joined smoothly without global wild swings, great for smooth physical signals like temperature/voltage), and PCHIP / Akima (shape-preserving piecewise cubic: smooth AND avoids overshoot, keeping rising data rising—best for plateaus or sudden changes)."}, {"id": 105, "deck": 6, "deck_name": "Data Attributes & Missing Data", "slide": "Slide 27", "topic": "Model-Based Imputation (KNN, Regression, MICE)", "question": "When attributes are strongly related (MAR), how does MICE differ from KNN imputation, and what anti-leakage rule applies to all imputers?", "options": ["MICE fills missing gaps with mode; fit after testing scores", "MICE averages k nearest rows once; fit on full train + test", "MICE runs iterative regressions for uncertainty; train only", "MICE drops correlated fields first; fit only on validation"], "answer": 2, "explanation": "Slide 27 covers model-based imputation for MAR data: KNN (average/vote of k most similar complete rows), Regression (predict missing attribute from others), and MICE (iterative regression for each column creating several imputed datasets to reflect uncertainty). Rule: fit any imputer on TRAINING data only."}, {"id": 106, "deck": 6, "deck_name": "Data Attributes & Missing Data", "slide": "Slide 28 & 29", "topic": "Decision Guide & Pandas Syntax", "question": "In pandas, what do `df.isna().sum()`, `c.fillna(c.mode()[0])`, and `s.interpolate(method='time')` do, and what does the last one require?", "options": ["Count missing/col, fill category mode, time (DatetimeIndex)", "Replace -999 values, forward-fill rows, linear (needs SciPy)", "Drop empty cols, fill numeric median, spline (needs NumPy)", "Flag MCAR rows only, fill mean score, nearest (needs integer)"], "answer": 0, "explanation": "Slide 29 lists the exact pandas idioms: `df.isna().sum()` counts missing values per column, `c.fillna(c.mode()[0])` performs mode imputation for categories, `s.interpolate(method='time')` needs a `DatetimeIndex`, and `s.interpolate(method='spline', order=3)` needs SciPy. Slide 28 adds: if a column is mostly empty, drop the column or add a 'missing' flag."}, {"id": 107, "deck": 6, "deck_name": "Data Attributes & Missing Data", "slide": "Slide 15 & 28", "topic": "Attribute Quick Check & Mostly Empty Columns", "question": "Which classification matches the Quick Check (blood type, height in cm, children count), and what is recommended for a mostly empty column?", "options": ["Blood=binary, height=ordinal, children=continuous; run spline(3)", "Blood=interval, height=nominal, children=ratio only; use bfill()", "Blood=ordinal, height=discrete, children=continuous; fill with 0", "Blood=nominal, height=continuous, children=discrete; drop or flag"], "answer": 3, "explanation": "Slide 15 Quick Check: Blood type = nominal, Height in cm = continuous, Number of children = discrete (and 1–5 star rating = ordinal, Celsius = interval). Slide 28 Decision Guide: when a column is mostly empty, drop the column or add a 'missing' flag."}];
+
+const DECK_META = [
+  { id: 0, short: "All 6 Decks", full: "All 6 Lecture Decks" },
+  { id: 1, short: "1. Cybersecurity Preprocessing", full: "Data Preprocessing for AI in Cybersecurity" },
+  { id: 2, short: "2. Intro to AI", full: "Introduction to Artificial Intelligence" },
+  { id: 3, short: "3. Performance Metrics", full: "Performance Metrics for Classifiers" },
+  { id: 4, short: "4. Support Vector Machines", full: "Support Vector Machines (SVM)" },
+  { id: 5, short: "5. Bag of Words & TF-IDF", full: "Text Representation: Bag of Words & TF-IDF" },
+  { id: 6, short: "6. Attributes & Missing Data", full: "Data Attributes & Missing Data" }
+];
+
+const STORAGE_KEY = "razan_ai_mcq_state_v2";
+const LETTERS = ["A", "B", "C", "D"];
+
+let state = {
+  questions: RAW_QUESTIONS.map(q => ({ ...q, options: [...q.options] })),
+  mode: "study", // "study" | "exam"
+  examSubmitted: false,
+  activeDeck: 0,
+  statusFilter: "all", // "all" | "unanswered" | "wrong" | "flagged"
+  searchQuery: "",
+  currentId: RAW_QUESTIONS[0].id,
+  answers: {},   // { [q.id]: chosenOptionIndex }
+  flagged: {},   // { [q.id]: true }
+  elapsedSec: 0,
+  theme: "dark"
+};
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("razan_ai_mcq_state_v1");
+    if (!saved) return;
+    const isV2 = Boolean(localStorage.getItem(STORAGE_KEY));
+    const parsed = JSON.parse(saved);
+    if (parsed.answers) state.answers = parsed.answers;
+    if (parsed.flagged) state.flagged = parsed.flagged;
+    if (parsed.mode === "exam" || parsed.mode === "study") state.mode = parsed.mode;
+    if (typeof parsed.examSubmitted === "boolean") state.examSubmitted = parsed.examSubmitted;
+    if (typeof parsed.elapsedSec === "number") state.elapsedSec = parsed.elapsedSec;
+    if (isV2 && (parsed.theme === "dark" || parsed.theme === "light")) state.theme = parsed.theme;
+  } catch (e) { /* ignore storage errors */ }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      answers: state.answers,
+      flagged: state.flagged,
+      mode: state.mode,
+      examSubmitted: state.examSubmitted,
+      elapsedSec: state.elapsedSec,
+      theme: state.theme
+    }));
+  } catch (e) { /* ignore */ }
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.getElementById("btnTheme").textContent = state.theme === "dark" ? "Light Mode" : "Dark Mode";
+}
+
+function formatTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function isRevealed(qId) {
+  if (state.answers[qId] === undefined) return false;
+  return state.mode === "study" || state.examSubmitted;
+}
+
+function getFilteredQuestions() {
+  const qStr = state.searchQuery.trim().toLowerCase();
+  return state.questions.filter(q => {
+    if (state.activeDeck !== 0 && q.deck !== state.activeDeck) return false;
+    const ans = state.answers[q.id];
+    if (state.statusFilter === "unanswered" && ans !== undefined) return false;
+    if (state.statusFilter === "wrong") {
+      if (ans === undefined || !isRevealed(q.id) || ans === q.answer) return false;
+    }
+    if (state.statusFilter === "flagged" && !state.flagged[q.id]) return false;
+    if (qStr) {
+      const hay = `${q.question} ${q.topic} ${q.slide} ${q.deck_name} ${q.options.join(" ")} ${q.explanation}`.toLowerCase();
+      if (!hay.includes(qStr)) return false;
+    }
+    return true;
+  });
+}
+
+function getActiveQuestion(list) {
+  if (!list.length) return null;
+  let found = list.find(q => q.id === state.currentId);
+  if (!found) {
+    found = list[0];
+    state.currentId = found.id;
+  }
+  return found;
+}
+
+function renderDeckTabs() {
+  const wrap = document.getElementById("deckTabs");
+  wrap.innerHTML = "";
+  DECK_META.forEach(d => {
+    const qs = d.id === 0 ? state.questions : state.questions.filter(q => q.deck === d.id);
+    const done = qs.filter(q => state.answers[q.id] !== undefined).length;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "deck-tab" + (state.activeDeck === d.id ? " active" : "");
+    btn.title = d.full;
+
+    const label = document.createElement("span");
+    label.textContent = d.short;
+    const pill = document.createElement("span");
+    pill.className = "pill";
+    pill.textContent = `${done}/${qs.length}`;
+
+    btn.appendChild(label);
+    btn.appendChild(pill);
+    btn.addEventListener("click", () => {
+      state.activeDeck = d.id;
+      const filtered = getFilteredQuestions();
+      if (filtered.length) state.currentId = filtered[0].id;
+      renderAll();
+    });
+    wrap.appendChild(btn);
+  });
+}
+
+function renderStats() {
+  const scope = state.activeDeck === 0
+    ? state.questions
+    : state.questions.filter(q => q.deck === state.activeDeck);
+
+  const total = scope.length;
+  let answered = 0, correct = 0, wrong = 0, flaggedCount = 0;
+
+  scope.forEach(q => {
+    if (state.flagged[q.id]) flaggedCount++;
+    const ans = state.answers[q.id];
+    if (ans !== undefined) {
+      answered++;
+      if (isRevealed(q.id)) {
+        if (ans === q.answer) correct++;
+        else wrong++;
+      }
+    }
+  });
+
+  document.getElementById("statAnswered").textContent = `${answered} / ${total}`;
+  const showGrades = state.mode === "study" || state.examSubmitted;
+  document.getElementById("statCorrect").textContent = showGrades ? String(correct) : "Hidden";
+  document.getElementById("statWrong").textContent = showGrades ? String(wrong) : "Hidden";
+  const graded = correct + wrong;
+  document.getElementById("statAccuracy").textContent =
+    showGrades && graded > 0 ? `${Math.round((correct / graded) * 100)}%` : "—";
+  document.getElementById("statFlagTimer").textContent = `${flaggedCount} · ${formatTime(state.elapsedSec)}`;
+
+  const pct = total ? Math.round((answered / total) * 100) : 0;
+  document.getElementById("progressFill").style.width = `${pct}%`;
+
+  // Exam submit button visibility
+  const submitBtn = document.getElementById("btnSubmitExam");
+  submitBtn.style.display = (state.mode === "exam" && !state.examSubmitted) ? "inline-flex" : "none";
+}
+
+function renderQuestion() {
+  const list = getFilteredQuestions();
+  const q = getActiveQuestion(list);
+  const content = document.getElementById("cardContent");
+  const footer = document.getElementById("cardFooter");
+
+  if (!q) {
+    content.innerHTML = "";
+    const empty = document.createElement("div");
+    empty.className = "empty-state";
+    const h = document.createElement("h3");
+    h.textContent = "No questions match the current filter.";
+    const p = document.createElement("p");
+    p.style.marginTop = "8px";
+    p.textContent = "Try switching back to 'All' or clearing your search query.";
+    empty.appendChild(h);
+    empty.appendChild(p);
+    content.appendChild(empty);
+    footer.style.display = "none";
+    return;
+  }
+
+  footer.style.display = "flex";
+  content.innerHTML = "";
+
+  const idxInList = list.findIndex(item => item.id === q.id);
+
+  // Meta bar
+  const meta = document.createElement("div");
+  meta.className = "q-meta";
+
+  const tags = document.createElement("div");
+  tags.className = "q-tags";
+
+  const tDeck = document.createElement("span");
+  tDeck.className = "tag tag-deck";
+  tDeck.textContent = `Deck ${q.deck}: ${q.deck_name}`;
+
+  const tSlide = document.createElement("span");
+  tSlide.className = "tag tag-slide";
+  tSlide.textContent = q.slide;
+
+  const tTopic = document.createElement("span");
+  tTopic.className = "tag tag-topic";
+  tTopic.textContent = q.topic;
+
+  tags.appendChild(tDeck);
+  tags.appendChild(tSlide);
+  tags.appendChild(tTopic);
+
+  const counter = document.createElement("div");
+  counter.className = "q-counter";
+  counter.textContent = `Question ${idxInList + 1} of ${list.length} (#${q.id})`;
+
+  meta.appendChild(tags);
+  meta.appendChild(counter);
+  content.appendChild(meta);
+
+  // Question text
+  const qText = document.createElement("div");
+  qText.className = "q-text";
+  qText.textContent = q.question;
+  content.appendChild(qText);
+
+  // Options
+  const optsWrap = document.createElement("div");
+  optsWrap.className = "options";
+  const chosen = state.answers[q.id];
+  const revealed = isRevealed(q.id);
+
+  q.options.forEach((optText, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "option-btn";
+
+    if (revealed) {
+      btn.disabled = true;
+      if (i === q.answer) btn.classList.add("correct");
+      else if (i === chosen) btn.classList.add("wrong");
+    } else if (chosen === i) {
+      btn.classList.add("selected");
+    }
+
+    const letter = document.createElement("span");
+    letter.className = "opt-letter";
+    letter.textContent = LETTERS[i];
+
+    const txt = document.createElement("span");
+    txt.className = "opt-text";
+    txt.textContent = optText;
+
+    btn.appendChild(letter);
+    btn.appendChild(txt);
+
+    if (revealed) {
+      const st = document.createElement("span");
+      st.className = "opt-status";
+      if (i === q.answer) {
+        st.style.color = "var(--ok)";
+        st.textContent = "✓ Correct";
+        btn.appendChild(st);
+      } else if (i === chosen) {
+        st.style.color = "var(--err)";
+        st.textContent = "✗ Your Choice";
+        btn.appendChild(st);
+      }
+    }
+
+    btn.addEventListener("click", () => selectOption(q, i));
+    optsWrap.appendChild(btn);
+  });
+  content.appendChild(optsWrap);
+
+  // Explanation
+  if (revealed) {
+    const isCorrect = chosen === q.answer;
+    const exp = document.createElement("div");
+    exp.className = "explanation show " + (isCorrect ? "ok-box" : "err-box");
+
+    const title = document.createElement("div");
+    title.className = "exp-title " + (isCorrect ? "ok" : "err");
+    const leftTitle = document.createElement("span");
+    leftTitle.textContent = isCorrect
+      ? `Correct! Answer: ${LETTERS[q.answer]}`
+      : `Incorrect — Correct Answer: ${LETTERS[q.answer]}`;
+    const refSpan = document.createElement("span");
+    refSpan.style.fontSize = "0.8rem";
+    refSpan.style.color = "var(--muted)";
+    refSpan.textContent = `${q.deck_name} · ${q.slide}`;
+    title.appendChild(leftTitle);
+    title.appendChild(refSpan);
+
+    const body = document.createElement("p");
+    body.textContent = q.explanation;
+
+    exp.appendChild(title);
+    exp.appendChild(body);
+    content.appendChild(exp);
+  }
+
+  // Nav button states
+  document.getElementById("btnPrev").disabled = idxInList <= 0;
+  document.getElementById("btnNext").disabled = idxInList >= list.length - 1;
+
+  const flagBtn = document.getElementById("btnFlag");
+  if (state.flagged[q.id]) {
+    flagBtn.classList.add("flagged");
+    flagBtn.textContent = "★ Flagged";
+  } else {
+    flagBtn.classList.remove("flagged");
+    flagBtn.textContent = "☆ Flag Question";
+  }
+}
+
+function selectOption(q, optIdx) {
+  if (isRevealed(q.id)) return;
+  state.answers[q.id] = optIdx;
+  saveState();
+  renderAll();
+}
+
+function renderNavigator() {
+  const list = getFilteredQuestions();
+  const grid = document.getElementById("qGrid");
+  grid.innerHTML = "";
+  document.getElementById("navCount").textContent = String(list.length);
+
+  list.forEach((q, idx) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "q-dot";
+    dot.textContent = String(idx + 1);
+    dot.title = `#${q.id} · Deck ${q.deck} (${q.slide}) · ${q.topic}`;
+
+    if (q.id === state.currentId) dot.classList.add("current");
+    if (state.flagged[q.id]) dot.classList.add("is-flagged");
+
+    const ans = state.answers[q.id];
+    if (ans !== undefined) {
+      if (isRevealed(q.id)) {
+        dot.classList.add(ans === q.answer ? "is-ok" : "is-err");
+      } else {
+        dot.classList.add("answered");
+      }
+    }
+
+    dot.addEventListener("click", () => {
+      state.currentId = q.id;
+      document.getElementById("summaryPanel").classList.remove("show");
+      renderAll();
+    });
+    grid.appendChild(dot);
+  });
+}
+
+function renderSummary() {
+  const panel = document.getElementById("summaryPanel");
+  const breakdown = document.getElementById("deckBreakdown");
+  breakdown.innerHTML = "";
+
+  let totalAnswered = 0, totalCorrect = 0;
+  state.questions.forEach(q => {
+    const ans = state.answers[q.id];
+    if (ans !== undefined) {
+      totalAnswered++;
+      if (ans === q.answer) totalCorrect++;
+    }
+  });
+
+  const overallPct = totalAnswered ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+  document.getElementById("summaryTitle").textContent =
+    `Overall Score: ${totalCorrect} / ${state.questions.length} (${overallPct}% of answered)`;
+  document.getElementById("summarySub").textContent =
+    `Answered ${totalAnswered} of ${state.questions.length} questions · Time elapsed: ${formatTime(state.elapsedSec)}`;
+
+  DECK_META.slice(1).forEach(d => {
+    const qs = state.questions.filter(q => q.deck === d.id);
+    const ansQs = qs.filter(q => state.answers[q.id] !== undefined);
+    const okQs = ansQs.filter(q => state.answers[q.id] === q.answer);
+    const pct = qs.length ? Math.round((okQs.length / qs.length) * 100) : 0;
+
+    const row = document.createElement("div");
+    row.className = "deck-row";
+    row.style.cursor = "pointer";
+    row.title = "Click to filter to this lecture deck";
+
+    const top = document.createElement("div");
+    top.className = "deck-row-top";
+    const nameSpan = document.createElement("span");
+    nameSpan.textContent = d.short;
+    const scoreSpan = document.createElement("span");
+    scoreSpan.textContent = `${okQs.length}/${qs.length} (${pct}%)`;
+    top.appendChild(nameSpan);
+    top.appendChild(scoreSpan);
+
+    const bar = document.createElement("div");
+    bar.className = "mini-bar";
+    const fill = document.createElement("div");
+    fill.className = "mini-bar-fill";
+    fill.style.width = `${pct}%`;
+    bar.appendChild(fill);
+
+    const metaP = document.createElement("div");
+    metaP.style.fontSize = "0.76rem";
+    metaP.style.color = "var(--muted)";
+    metaP.style.marginTop = "5px";
+    metaP.textContent = `${ansQs.length} of ${qs.length} attempted`;
+
+    row.appendChild(top);
+    row.appendChild(bar);
+    row.appendChild(metaP);
+
+    row.addEventListener("click", () => {
+      state.activeDeck = d.id;
+      panel.classList.remove("show");
+      renderAll();
+    });
+    breakdown.appendChild(row);
+  });
+}
+
+function renderModeButtons() {
+  document.getElementById("btnModeStudy").classList.toggle("active", state.mode === "study");
+  document.getElementById("btnModeExam").classList.toggle("active", state.mode === "exam");
+}
+
+function renderAll() {
+  renderModeButtons();
+  renderDeckTabs();
+  renderStats();
+  renderQuestion();
+  renderNavigator();
+  if (document.getElementById("summaryPanel").classList.contains("show")) {
+    renderSummary();
+  }
+}
+
+function navigate(delta) {
+  const list = getFilteredQuestions();
+  const idx = list.findIndex(q => q.id === state.currentId);
+  const nextIdx = idx + delta;
+  if (nextIdx >= 0 && nextIdx < list.length) {
+    state.currentId = list[nextIdx].id;
+    renderAll();
+  }
+}
+
+function shuffleArray(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+}
+
+// Event Wiring
+document.getElementById("btnPrev").addEventListener("click", () => navigate(-1));
+document.getElementById("btnNext").addEventListener("click", () => navigate(1));
+
+document.getElementById("btnFlag").addEventListener("click", () => {
+  const list = getFilteredQuestions();
+  const q = getActiveQuestion(list);
+  if (!q) return;
+  if (state.flagged[q.id]) delete state.flagged[q.id];
+  else state.flagged[q.id] = true;
+  saveState();
+  renderAll();
+});
+
+document.getElementById("btnModeStudy").addEventListener("click", () => {
+  state.mode = "study";
+  saveState();
+  renderAll();
+});
+
+document.getElementById("btnModeExam").addEventListener("click", () => {
+  state.mode = "exam";
+  state.examSubmitted = false;
+  saveState();
+  renderAll();
+});
+
+document.getElementById("btnSubmitExam").addEventListener("click", () => {
+  const answeredCount = Object.keys(state.answers).length;
+  if (answeredCount === 0) {
+    alert("Answer at least one question before submitting the exam.");
+    return;
+  }
+  state.examSubmitted = true;
+  saveState();
+  renderAll();
+  renderSummary();
+  document.getElementById("summaryPanel").classList.add("show");
+});
+
+document.getElementById("btnSummary").addEventListener("click", () => {
+  const panel = document.getElementById("summaryPanel");
+  if (state.mode === "exam" && !state.examSubmitted) {
+    if (!confirm("Opening the Score Report will grade and reveal your current Exam Mode answers. Continue?")) return;
+    state.examSubmitted = true;
+    saveState();
+  }
+  panel.classList.toggle("show");
+  if (panel.classList.contains("show")) renderSummary();
+});
+
+document.getElementById("btnCloseSummary").addEventListener("click", () => {
+  document.getElementById("summaryPanel").classList.remove("show");
+});
+
+document.getElementById("btnReviewWrong").addEventListener("click", () => {
+  state.statusFilter = "wrong";
+  document.querySelectorAll(".filter-pill").forEach(p => {
+    p.classList.toggle("active", p.dataset.filter === "wrong");
+  });
+  document.getElementById("summaryPanel").classList.remove("show");
+  const list = getFilteredQuestions();
+  if (list.length) state.currentId = list[0].id;
+  renderAll();
+});
+
+document.getElementById("btnShuffleQ").addEventListener("click", () => {
+  shuffleArray(state.questions);
+  const list = getFilteredQuestions();
+  if (list.length) state.currentId = list[0].id;
+  renderAll();
+});
+
+document.getElementById("btnShuffleOpt").addEventListener("click", () => {
+  state.questions.forEach(q => {
+    const order = [0, 1, 2, 3];
+    shuffleArray(order);
+    const oldAns = q.answer;
+    const oldChosen = state.answers[q.id];
+    q.options = order.map(idx => q.options[idx]);
+    q.answer = order.indexOf(oldAns);
+    if (oldChosen !== undefined) {
+      state.answers[q.id] = order.indexOf(oldChosen);
+    }
+  });
+  saveState();
+  renderAll();
+});
+
+document.getElementById("btnTheme").addEventListener("click", () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  applyTheme();
+  saveState();
+});
+
+document.getElementById("btnReset").addEventListener("click", () => {
+  if (!confirm("Reset all saved answers, flags, and timer?")) return;
+  state.answers = {};
+  state.flagged = {};
+  state.examSubmitted = false;
+  state.elapsedSec = 0;
+  state.statusFilter = "all";
+  document.querySelectorAll(".filter-pill").forEach(p => {
+    p.classList.toggle("active", p.dataset.filter === "all");
+  });
+  document.getElementById("summaryPanel").classList.remove("show");
+  saveState();
+  renderAll();
+});
+
+document.querySelectorAll(".filter-pill").forEach(pill => {
+  pill.addEventListener("click", () => {
+    state.statusFilter = pill.dataset.filter;
+    document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+    pill.classList.add("active");
+    const list = getFilteredQuestions();
+    if (list.length) state.currentId = list[0].id;
+    renderAll();
+  });
+});
+
+document.getElementById("searchBox").addEventListener("input", (e) => {
+  state.searchQuery = e.target.value;
+  const list = getFilteredQuestions();
+  if (list.length) state.currentId = list[0].id;
+  renderAll();
+});
+
+// Keyboard shortcuts
+document.addEventListener("keydown", (e) => {
+  if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+  const key = e.key.toLowerCase();
+  if (key === "arrowleft" || key === "p") { navigate(-1); return; }
+  if (key === "arrowright" || key === "n") { navigate(1); return; }
+  if (key === "f") { document.getElementById("btnFlag").click(); return; }
+
+  const map = { "1": 0, "2": 1, "3": 2, "4": 3, "a": 0, "b": 1, "c": 2, "d": 3 };
+  if (key in map) {
+    const list = getFilteredQuestions();
+    const q = getActiveQuestion(list);
+    if (q) selectOption(q, map[key]);
+  }
+});
+
+// Live timer
+setInterval(() => {
+  if (!document.hidden) {
+    state.elapsedSec++;
+    const scope = state.activeDeck === 0
+      ? state.questions
+      : state.questions.filter(q => q.deck === state.activeDeck);
+    const flaggedCount = scope.filter(q => state.flagged[q.id]).length;
+    document.getElementById("statFlagTimer").textContent = `${flaggedCount} · ${formatTime(state.elapsedSec)}`;
+    if (state.elapsedSec % 10 === 0) saveState();
+  }
+}, 1000);
+
+loadState();
+applyTheme();
+renderAll();
+</script>
+</body>
+</html>
