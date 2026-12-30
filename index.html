@@ -52,6 +52,16 @@
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
+  html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  button, input {
+    touch-action: manipulation;
+  }
+
   body {
     font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
     background: var(--bg);
@@ -132,8 +142,10 @@
     user-select: none;
   }
 
-  .btn:hover { transform: translateY(-1px); border-color: var(--teal); }
-  .btn:active { transform: translateY(0); }
+  @media (hover: hover) {
+    .btn:hover { transform: translateY(-1px); border-color: var(--teal); }
+  }
+  .btn:active { transform: scale(0.98); }
 
   .btn-ghost {
     background: rgba(255, 255, 255, 0.11);
@@ -390,10 +402,12 @@
     transition: border-color 0.14s, background 0.14s, transform 0.1s;
   }
 
-  .option-btn:hover:not(:disabled) {
-    border-color: var(--teal);
-    background: var(--teal-soft);
-    transform: translateX(2px);
+  @media (hover: hover) {
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+      transform: translateX(2px);
+    }
   }
 
   .option-btn:disabled { cursor: default; }
@@ -650,7 +664,7 @@
 
   .deck-breakdown {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
     gap: 12px;
     margin-top: 14px;
   }
@@ -887,7 +901,7 @@
 
   .formula-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: 13px;
   }
 
@@ -899,6 +913,7 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
+    min-width: 0;
   }
 
   .formula-card-head {
@@ -953,6 +968,358 @@
     background: var(--navy);
     color: #fff;
     font-weight: 700;
+  }
+
+  /* =========================================================================
+     Mobile & Tablet Responsiveness
+     ========================================================================= */
+  .card, .sidebar, .calc-box, .cm-cell, .calc-metric, .deck-row, .stat-card {
+    min-width: 0;
+  }
+
+  .opt-text, .q-text, .explanation p, .formula-note {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+
+  .exp-title {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+
+  .mini-table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  @media (max-width: 960px) {
+    .sidebar {
+      position: static;
+      top: auto;
+    }
+  }
+
+  @media (max-width: 768px) {
+    header {
+      position: static;
+      padding: 14px 14px 13px;
+    }
+
+    .header-inner {
+      gap: 10px;
+    }
+
+    .brand {
+      width: 100%;
+    }
+
+    .brand h1 {
+      font-size: 1.08rem;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+    }
+
+    .header-actions {
+      width: 100%;
+      gap: 6px;
+    }
+
+    .mode-switch {
+      flex: 1 1 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .mode-switch button {
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    .header-actions .btn {
+      flex: 1 1 auto;
+      justify-content: center;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      min-height: 38px;
+    }
+
+    .container {
+      margin: 12px auto 34px;
+      padding: 0 12px;
+    }
+
+    /* Horizontal swipeable deck tabs */
+    .deck-tabs {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 7px;
+      margin-bottom: 12px;
+      padding-bottom: 4px;
+    }
+    .deck-tabs::-webkit-scrollbar { display: none; }
+
+    .deck-tab {
+      flex-shrink: 0;
+      padding: 8px 11px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    /* Compact stats strip */
+    .stats-strip {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card {
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+
+    .stat-label {
+      font-size: 0.65rem;
+    }
+
+    .stat-value {
+      font-size: 1rem;
+    }
+
+    .progress-wrap {
+      margin-bottom: 14px;
+      height: 7px;
+    }
+
+    .layout {
+      gap: 14px;
+    }
+
+    .card, .formulas-panel, .summary-panel {
+      padding: 16px 14px;
+      border-radius: 12px;
+    }
+
+    .q-meta {
+      gap: 6px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      padding: 3px 8px;
+    }
+
+    .q-counter {
+      font-size: 0.8rem;
+      width: 100%;
+    }
+
+    .q-text {
+      font-size: 1.02rem;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .options {
+      gap: 9px;
+    }
+
+    .option-btn {
+      padding: 11px 12px;
+      gap: 10px;
+      font-size: 0.91rem;
+      min-height: 48px;
+      flex-wrap: wrap;
+    }
+
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      font-size: 0.8rem;
+    }
+
+    .opt-status {
+      flex-basis: 100%;
+      margin-left: 36px;
+      padding-top: 2px;
+      font-size: 0.78rem;
+    }
+
+    .explanation {
+      margin-top: 14px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+    }
+
+    .card-footer {
+      margin-top: 16px;
+      padding-top: 14px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .card-footer .nav-group:first-child {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .card-footer .nav-group:first-child .btn {
+      justify-content: center;
+      min-height: 44px;
+      font-size: 0.9rem;
+    }
+
+    .card-footer .nav-group:last-child {
+      display: flex;
+      gap: 8px;
+    }
+
+    .card-footer .nav-group:last-child .btn {
+      flex: 1 1 auto;
+      justify-content: center;
+      min-height: 40px;
+      font-size: 0.82rem;
+    }
+
+    .sidebar {
+      padding: 14px;
+      border-radius: 12px;
+    }
+
+    .search-input, .cm-input {
+      font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
+    }
+
+    .filter-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .filter-pill {
+      padding: 7px 4px;
+      text-align: center;
+      font-size: 0.72rem;
+    }
+
+    .q-grid {
+      grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+      max-height: 240px;
+      gap: 6px;
+    }
+
+    .q-dot {
+      height: 38px;
+      font-size: 0.82rem;
+    }
+
+    .shortcuts {
+      display: none;
+    }
+
+    /* Formulas & Calculator on phone */
+    .formulas-top h2 {
+      font-size: 1.1rem;
+    }
+
+    .calc-box {
+      padding: 13px 12px;
+    }
+
+    .calc-head h3 {
+      font-size: 0.94rem;
+    }
+
+    .preset-group {
+      width: 100%;
+    }
+
+    .preset-btn {
+      flex: 1 1 auto;
+      text-align: center;
+      padding: 7px 8px;
+      font-size: 0.73rem;
+    }
+
+    .cm-matrix {
+      gap: 8px;
+    }
+
+    .cm-cell {
+      padding: 8px 9px;
+    }
+
+    .cm-cell label {
+      font-size: 0.71rem;
+    }
+
+    .calc-results {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .calc-metric {
+      padding: 8px 10px;
+    }
+
+    .calc-metric .m-val {
+      font-size: 1.05rem;
+    }
+
+    .formula-cats {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+    }
+    .formula-cats::-webkit-scrollbar { display: none; }
+
+    .fcat-btn {
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 7px 11px;
+      font-size: 0.78rem;
+    }
+
+    .formula-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .formula-card {
+      padding: 12px;
+    }
+
+    .formula-card-head {
+      flex-wrap: wrap;
+    }
+
+    .eq-block {
+      font-size: 0.76rem;
+      padding: 9px 10px;
+      word-break: break-word;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .brand p { display: none; }
+    .stats-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .stats-strip .stat-card:last-child {
+      grid-column: span 2;
+    }
   }
 
   @keyframes fadeIn {
@@ -1788,6 +2155,9 @@ function renderNavigator() {
       state.currentId = q.id;
       document.getElementById("summaryPanel").classList.remove("show");
       renderAll();
+      if (window.innerWidth <= 960) {
+        document.getElementById("quizCard").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     });
     grid.appendChild(dot);
   });
@@ -1882,6 +2252,9 @@ function navigate(delta) {
   if (nextIdx >= 0 && nextIdx < list.length) {
     state.currentId = list[nextIdx].id;
     renderAll();
+    if (window.innerWidth <= 960) {
+      document.getElementById("quizCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }
 }
 
